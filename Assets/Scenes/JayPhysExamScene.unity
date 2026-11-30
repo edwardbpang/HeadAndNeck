@@ -2261,6 +2261,63 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!1001 &967285792397801862
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4409010090196791978, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_Name
+      value: PatientTwo
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.053
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.00000011920929
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.683
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.017470462
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.9998474
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -177.998
+      objectReference: {fileID: 0}
+    - target: {fileID: 4837539293336739504, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9174118ba53ceeb439e495e90969350e, type: 3}
 --- !u!4 &984230841777653970
 Transform:
   m_ObjectHideFlags: 0
@@ -4786,7 +4843,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!33 &3783041772979098682
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -6401,7 +6458,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5406213312858940721}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.07176602, y: 0.00039338347, z: -0.0054672584, w: 0.9974064}
+  m_LocalRotation: {x: -0.07176603, y: 0.00039338347, z: -0.005467259, w: 0.9974064}
   m_LocalPosition: {x: -1.2434498e-16, y: 0.40020034, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8438,7 +8495,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1819425705309171459}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.008571972, y: -0.00019932628, z: 0.023246128, w: 0.999693}
+  m_LocalRotation: {x: -0.008571973, y: -0.00019932628, z: 0.02324613, w: 0.999693}
   m_LocalPosition: {x: -0.007401589, y: 0.12303891, z: -0.0007024563}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -8947,6 +9004,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PatientThree
       objectReference: {fileID: 0}
+    - target: {fileID: 8519417649377695420, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -9427,4 +9488,5 @@ SceneRoots:
   - {fileID: 903284927}
   - {fileID: 4077587887693073399}
   - {fileID: 8820623975618101702}
+  - {fileID: 967285792397801862}
   - {fileID: 697086995}
