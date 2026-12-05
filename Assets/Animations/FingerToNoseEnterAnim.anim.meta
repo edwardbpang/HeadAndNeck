@@ -1,0 +1,12 @@
+fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Animations/PatientTwo.controller.meta
+guid: e5bbaa7b7ff2e0943942cc909cae18be
+========
+guid: 3ec73a66ceaa9b64b8f66da96c53c9cc
+>>>>>>>> pr/15:Assets/Animations/FingerToNoseEnterAnim.anim.meta
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
