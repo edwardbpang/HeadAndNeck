@@ -1,11 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class GameManager : MonoBehaviour
+public class ManageGameManager : MonoBehaviour
 {
-    public static GameManager instance = null;
+    public static ManageGameManager instance = null;
     public int nextSceneIndex = 1; //increases scene index to go to the next scene
     private int sceneCount;
+    public int patientIndex = 0;
+
     
     void Awake()
     {
@@ -48,7 +50,7 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    public void OnBackClick()
+    public void OnPreviousClick()
     {
         int currentScene = SceneManager.GetActiveScene().buildIndex;
 
