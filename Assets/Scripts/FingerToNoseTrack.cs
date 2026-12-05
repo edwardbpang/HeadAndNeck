@@ -4,21 +4,40 @@ using System.Collections.Generic;
 
 public class FingerToNoseTrack : MonoBehaviour
 {
+    [Header("Body Parts")]
     [SerializeField] private GameObject arm;
     [SerializeField] private GameObject forearm;
-    [SerializeField] private GameObject indexFinger1;
+    [SerializeField] private GameObject hand;
+    /*[SerializeField] private GameObject indexFinger1;
     [SerializeField] private GameObject indexFinger2;
-    [SerializeField] private GameObject indexFinger3;
+    [SerializeField] private GameObject indexFinger3;*/
     [SerializeField] private Animator patientAnimator;
     [SerializeField] private bool isAnimatorEnabled = true;
 
 
     private IEnumerator fingerToNoseCoroutine;
-    [SerializeField] Vector3 armInitialTargetRotation;
-    [SerializeField] Vector3 forearmInitialTargetRotation;
-    [SerializeField] Vector3 armSecondaryTargetRotation;
-    [SerializeField] Vector3 forearmSecondaryTargetRotation;
-    [SerializeField] Vector3 indexFingerTargetRotation;
+
+    [Header("Target Rotations")]
+    [SerializeField] Vector3 armInitialTarget;
+    [SerializeField] Vector3 forearmInitialTarget;
+    [SerializeField] Vector3 armSecondaryTarget;
+    [SerializeField] Vector3 forearmSecondaryTarget;
+    [SerializeField] Vector3 indexFingerTarget;
+
+    [Header("Modifier Numbers")]
+    // TESTING QUATERNION CLAMP
+    public float minXRotation = 0f;
+    public float maxXRotation = 90f;
+    public float minYRotation = -10f;
+    public float maxYRotation = 130f;
+    public float minZRotation = 30f;
+    public float maxZRotation = 60f;
+    
+    private float targetXRotation;
+    private float targetYRotation;
+    private float targetZRotation;
+
+
     public float slerpSpeed = 5f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,10 +52,6 @@ public class FingerToNoseTrack : MonoBehaviour
         {
             StartCoroutine(FingerToNoseManual());
         }
-        /*else if(Input.GetMouseButtonUp(0) && !isAnimatorEnabled)
-        {
-            StopCoroutine(FingerToNoseManual());
-        }*/
     }
 
     public void DisableAnimator()
@@ -47,75 +62,45 @@ public class FingerToNoseTrack : MonoBehaviour
 
     private IEnumerator FingerToNoseManual()
     {
-        //ARM INITIAL ROTATION
+        //ARM INITIAL ROTATION IN EULER ANGLES
         Vector3 armStartRotation = arm.transform.eulerAngles;
-        //Vector3 armTargetRotation = new Vector3(0f, 0f, 135f);
+        Vector3 armFinalRotation = armStartRotation + armInitialTarget;
+
+        Vector3 armFinalRotationEuler = new Vector3(targetXRotation, targetYRotation, targetZRotation);
+
+        targetZRotation = Mathf.Clamp(targetZRotation, minZRotation, maxZRotation);
+        targetYRotation = Mathf.Clamp(targetYRotation, minYRotation, maxYRotation);
+        targetXRotation = Mathf.Clamp(targetXRotation, minXRotation, maxXRotation);
 
         //CONVERTING EULER ANGLES TO QUATERNION AAAAAAAAAAARGH
         Quaternion armStartQuaternion = Quaternion.Euler(armStartRotation);
-        Quaternion armTargetQuaternion = Quaternion.Euler(armInitialTargetRotation);
+        Quaternion armTargetQuaternion = Quaternion.Euler(armFinalRotationEuler);
 
-            
         float clampedDeltaTime = Mathf.Clamp01(Time.deltaTime * slerpSpeed);
 
-
-        //Debug.Log("Click! Testing movement of right arm");
         arm.transform.rotation = Quaternion.Slerp(armStartQuaternion, armTargetQuaternion, clampedDeltaTime);
-        //Debug.Log(arm.transform.rotation);
 
 
-        //FOREARM INITIAL ROTATION
+        /*//FOREARM INITIAL ROTATION
         Vector3 forearmStartRotation = forearm.transform.eulerAngles;
-        //Vector3 forearmTargetRotation = new Vector3(45f, 0f, 0f);
 
         Quaternion forearmStartQuaternion = Quaternion.Euler(forearmStartRotation);
-        Quaternion forearmTargetQuaternion = Quaternion.Euler(forearmInitialTargetRotation);
+        Quaternion forearmTargetQuaternion = Quaternion.Euler(forearmInitialTarget);
+        Quaternion forearmOffsetQuaternion = forearmStartQuaternion * forearmTargetQuaternion;
 
-        forearm.transform.rotation = Quaternion.Slerp(forearmStartQuaternion, forearmTargetQuaternion, clampedDeltaTime);
+        forearm.transform.rotation = Quaternion.Slerp(forearmStartQuaternion, forearmOffsetQuaternion, clampedDeltaTime);
 
-        //INDEX FINGER INITIAL ROTATION
-        Vector3 indexFinger1StartRotation = indexFinger1.transform.eulerAngles;
+        yield return new WaitForSeconds(2f);
         
-        Quaternion indexFinger1StartQuaternion = Quaternion.Euler(indexFinger1StartRotation);
-        Quaternion indexFinger1TargetQuaternion = Quaternion.Euler(indexFingerTargetRotation);
+        //TESTING MOUSE POSITION TRACKING
+        Vector3 mousePosition = Input.mousePosition;
+        Vector3 mouseWorldPosition = Camera.main.ScreenToWorldPoint(new Vector3(mousePosition.x, mousePosition.y, 1f));
+        hand.transform.position = Vector3.Lerp(hand.transform.position, mouseWorldPosition, Time.deltaTime * 10f);
+        */
 
-        indexFinger1.transform.rotation = Quaternion.Slerp(indexFinger1StartQuaternion, indexFinger1TargetQuaternion, clampedDeltaTime);
-
-        //INDEX FINGER 2 INITIAL ROTATION
-        Vector3 indexFinger2StartRotation = indexFinger2.transform.eulerAngles;
-
-        Quaternion indexFinger2StartQuaternion = Quaternion.Euler(indexFinger2StartRotation);
-        Quaternion indexFinger2TargetQuaternion = Quaternion.Euler(indexFingerTargetRotation);
-
-        indexFinger2.transform.rotation = Quaternion.Slerp(indexFinger2StartQuaternion, indexFinger2TargetQuaternion, clampedDeltaTime);
-
-        //INDEX FINGER 3 INITIAL ROTATION
-        Vector3 indexFinger3StartRotation = indexFinger3.transform.eulerAngles;
-
-        Quaternion indexFinger3StartQuaternion = Quaternion.Euler(indexFinger3StartRotation);
-        Quaternion indexFinger3TargetQuaternion = Quaternion.Euler(indexFingerTargetRotation);
-
-        indexFinger3.transform.rotation = Quaternion.Slerp(indexFinger3StartQuaternion, indexFinger3TargetQuaternion, clampedDeltaTime);
-
-        if(armStartQuaternion == armTargetQuaternion && forearmStartQuaternion == forearmTargetQuaternion && indexFinger1StartQuaternion == indexFinger1TargetQuaternion && indexFinger2StartQuaternion == indexFinger2TargetQuaternion && indexFinger3StartQuaternion == indexFinger3TargetQuaternion)
-        {
-            Debug.Log("Arm, forearm, and index finger have reached their target rotations.");
-            yield return new WaitForSeconds(0.5f);
-        }
-        
-        //ARM SECONDARY ROTATION
-        Vector3 armSecondaryStartRotation = arm.transform.eulerAngles;
-
-        Quaternion armSecondaryStartQuaternion = Quaternion.Euler(armSecondaryStartRotation);
-        Quaternion armSecondaryTargetQuaternion = Quaternion.Euler(armSecondaryTargetRotation);
-
-        arm.transform.rotation = Quaternion.Slerp(armSecondaryStartQuaternion, armSecondaryTargetQuaternion, clampedDeltaTime);
-
-        arm.transform.eulerAngles = armStartRotation;
-        forearm.transform.eulerAngles = forearmStartRotation;
+        yield return null;
 
         StopCoroutine(FingerToNoseManual());
-        isAnimatorEnabled = true;
 
     }
 }
