@@ -1,12 +1,12 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-public class ManageGameManager : MonoBehaviour
+public class GameManager : MonoBehaviour
 {
-    public static ManageGameManager instance = null;
+    public static GameManager instance = null;
     public int nextSceneIndex = 1; //increases scene index to go to the next scene
     private int sceneCount;
-    public static int patientIndex = 0;
+    private ScoreTracker scoreTracker;
     
     void Awake()
     {
@@ -26,27 +26,13 @@ public class ManageGameManager : MonoBehaviour
 
     void Init()
     {
-        SceneManager.LoadScene(1); //loading scene 1 by index
+        //SceneManager.LoadScene(1); //loading scene 1 by index
     }
 
     public void OnStartGame()
     {
         SceneManager.LoadScene(2);
-        patientIndex = 1;
-    }
-
-    public void OnNextPatient()
-    {
-        if (patientIndex == 3) //patient count
-        {
-            SceneManager.LoadScene(7);//feedback
-            patientIndex = 0;
-        }
-        else
-        {
-            SceneManager.LoadScene(2);//scene 1 patient
-            patientIndex ++;
-        }
+        ManageActivePatient.patientIndex = 1;
     }
 
 
@@ -64,7 +50,7 @@ public class ManageGameManager : MonoBehaviour
     public void RestartGame()
     {
         SceneManager.LoadScene(1); //scene 1 starting scene
-        patientIndex = 0;
+        scoreTracker.ResetScore();
     }
 
 

@@ -17,21 +17,22 @@ public class ScoreTracker : MonoBehaviour
 
     public void CorrectAnswer()
     {
-        if (ManageGameManager.patientIndex == 1)
+        if (ManageActivePatient.patientIndex == 1)
         {
             pt1Score = true;
         }
-        if (ManageGameManager.patientIndex == 2)
+        if (ManageActivePatient.patientIndex == 2)
         {
             pt2Score = true;
         }
-        if (ManageGameManager.patientIndex == 3)
+        if (ManageActivePatient.patientIndex == 3)
         {
             pt3Score = true;
         }
     }
     public void ResetScore()
     {
+        ManageActivePatient.patientIndex = 0;
         pt1Score = false;
         pt2Score = false;
         pt3Score = false;

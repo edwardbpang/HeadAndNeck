@@ -5,35 +5,30 @@ using UnityEngine.SceneManagement;
 
 public class ManageFrontCurtain : MonoBehaviour
 {
-    private IEnumerator coroutine;
-    private int nextSceneIndex = 1;
+    Coroutine loadNextPatient;
+    private Animator curtainAnimator;
 
-    public void CurtainTransition(float seconds)
+    public void CurtainTransition()
     {
-        //Launch Coroutine
-        Debug.Log ("Scene " + (nextSceneIndex + 1) + " of " + SceneManager.sceneCountInBuildSettings);
-        nextSceneIndex += 1;
-        if (nextSceneIndex > SceneManager.sceneCountInBuildSettings - 1)
-        {
-            nextSceneIndex = 0;
-            return;
-        }
-        coroutine = CurtainCoroutine(seconds); //usually this would launch this, but for coroutines, need to add a new line to start the coroutine
-        StartCoroutine(coroutine);
+        GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
+        curtainAnimator = curtainSetup.GetComponent<Animator>();
+        curtainAnimator.SetBool("PatientActive", false); //close curtain
+        Debug.Log(ManageActivePatient.patientIndex);
+        loadNextPatient = StartCoroutine(LoadNextPatient(3));
     }
 
-    IEnumerator CurtainCoroutine(float seconds)
+    IEnumerator LoadNextPatient(float seconds)
     {
-        Debug.Log ("Time before: " + Time.time);
-        Animator curtainAnimator = transform.GetComponent<Animator>();
-        curtainAnimator.SetBool("PatientActive", false);
-        SceneManager.UnloadSceneAsync(nextSceneIndex-1);
-        //set up patient scenes by scene index and replace below
-        SceneManager.LoadScene(10, LoadSceneMode.Additive);
+        SceneManager.UnloadSceneAsync(~2);
+        Debug.Log("CRactive");
+        if (ManageActivePatient.patientIndex!=0)
+        {
+            SceneManager.LoadScene(ManageActivePatient.patientIndex + 6, LoadSceneMode.Additive);
+            Debug.Log("CRactiveeee");
+        }
 
         yield return new WaitForSeconds(seconds);
-        Debug.Log ("Time after: " + Time.time);
-        curtainAnimator.SetBool("PatientActive", true);
+        curtainAnimator.SetBool("PatientActive", true); //open curtain
 
         
     }
