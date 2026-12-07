@@ -1,15 +1,23 @@
 using System.Diagnostics;
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 
 public class PlayerThreeAnimationController : MonoBehaviour
 {
     [SerializeField] private Animator animator;
-    [SerializeField] private Camera mainCamera;
-    [SerializeField] private Animator cameraAnimator;
+    private Camera mainCamera;
+    private Animator cameraAnimator;
 
+    [Header("C. EX UI Elements")]
     [SerializeField] private GameObject gaitBt;
     [SerializeField] private GameObject fNBt;
     [SerializeField] private GameObject chknBt;
+
+    [SerializeField] private float uIDelay;
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -21,12 +29,7 @@ public class PlayerThreeAnimationController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
-        {
-            gaitBt.SetActive(true);
-            fNBt.SetActive(true);
-            chknBt.SetActive(true);
-        }
+       
         /*else
         {
             gaitBt.SetActive(false);
@@ -41,12 +44,32 @@ public class PlayerThreeAnimationController : MonoBehaviour
     {
         animator.Play(exam);
         //animator.ResetTrigger("Idle");
+        StartCoroutine(CameraAnimGo());
+
+        
     }
 
     public void AddCameraAnimation(string animationName)
     {
         mainCamera.GetComponent<Animator>().enabled = true;
         cameraAnimator.Play(animationName);
+    }
+
+    private IEnumerator CameraAnimGo()
+    {
+        yield return new WaitForSeconds(uIDelay);
+        UnityEngine.Debug.Log("peepee");
+        if (cameraAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+            {
+                gaitBt.SetActive(true);
+                fNBt.SetActive(true);
+                chknBt.SetActive(true);
+            
+                UnityEngine.Debug.Log("poopoo");
+            }
+
+        
+        
     }
 
 }
