@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 9160483841735621026}
   - component: {fileID: 412447165485753731}
-  - component: {fileID: 7037362001638828035}
+  - component: {fileID: 2961986293218436076}
+  - component: {fileID: 2751780794683859452}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -48,7 +49,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
   nextSceneIndex: 1
---- !u!114 &7037362001638828035
+--- !u!114 &2961986293218436076
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -60,6 +61,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4f20715ab4035643af7ccac678fafb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManageActivePatient
+  curtainSetup: {fileID: 2629989373986172790}
+--- !u!114 &2751780794683859452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4621967937145952081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c1b580c49bc34346becef1b521f2e62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ManageFrontCurtain
+  curtainSetup: {fileID: 2629989373986172790}
 --- !u!1 &8484805269355999424
 GameObject:
   m_ObjectHideFlags: 0
@@ -199,6 +214,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EDwithCurtain
       objectReference: {fileID: 0}
+    - target: {fileID: 4286631580215196809, guid: 1a73a025382668d4da9f2de398e89c98, type: 3}
+      propertyPath: m_TagString
+      value: EmergencyDepartment
+      objectReference: {fileID: 0}
     - target: {fileID: 4742990949072603528, guid: 1a73a025382668d4da9f2de398e89c98, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.6038082
@@ -227,13 +246,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5202460503955199861, guid: 1a73a025382668d4da9f2de398e89c98, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4286631580215196809, guid: 1a73a025382668d4da9f2de398e89c98, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6282644148389545098}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1a73a025382668d4da9f2de398e89c98, type: 3}
 --- !u!4 &1899898412478130525 stripped
 Transform:
@@ -245,15 +265,3 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4286631580215196809, guid: 1a73a025382668d4da9f2de398e89c98, type: 3}
   m_PrefabInstance: {fileID: 2234548284361135103}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6282644148389545098
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2629989373986172790}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c1b580c49bc34346becef1b521f2e62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageFrontCurtain

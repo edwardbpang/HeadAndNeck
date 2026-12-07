@@ -8,17 +8,19 @@ public class ManageFrontCurtain : MonoBehaviour
     Coroutine loadNextPatient;
     private Animator curtainAnimator;
 
+
     public void CurtainTransition()
     {
-        GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
-        curtainAnimator = curtainSetup.GetComponent<Animator>();
-        curtainAnimator.SetBool("PatientActive", false); //close curtain
         Debug.Log(ManageActivePatient.patientIndex);
+
         loadNextPatient = StartCoroutine(LoadNextPatient(3));
     }
 
     IEnumerator LoadNextPatient(float seconds)
     {
+        GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
+        curtainAnimator = curtainSetup.GetComponent<Animator>();
+        curtainAnimator.SetBool("PatientActive", false); //close curtain
         SceneManager.UnloadSceneAsync(~2);
         Debug.Log("CRactive");
         if (ManageActivePatient.patientIndex!=0)

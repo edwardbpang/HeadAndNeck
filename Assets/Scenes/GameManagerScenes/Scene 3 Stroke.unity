@@ -1028,6 +1028,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 314360762}
   m_Mesh: {fileID: -8520271424070395899, guid: d07b776470132ae42aaa5db8829ddccd, type: 3}
+--- !u!1 &359576918 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2629989373986172790, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+  m_PrefabInstance: {fileID: 816342704}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &413926016
 GameObject:
   m_ObjectHideFlags: 0
@@ -1394,16 +1399,24 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1542231893835269898, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4072302744335842669, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4621967937145952081, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 6282644148389545098, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282644148389545098, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+      propertyPath: curtainSetup
+      value: 
+      objectReference: {fileID: 359576918}
     - target: {fileID: 6372074146144316773, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -2364,6 +2377,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1482968459}
   m_Mesh: {fileID: 2678140329491994277, guid: d07b776470132ae42aaa5db8829ddccd, type: 3}
+--- !u!114 &1580310998 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2961986293218436076, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+  m_PrefabInstance: {fileID: 816342704}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4f20715ab4035643af7ccac678fafb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ManageActivePatient
 --- !u!1 &1595758506
 GameObject:
   m_ObjectHideFlags: 0
@@ -9414,7 +9438,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 1580310998}
         m_TargetAssemblyTypeName: ManageActivePatient, Assembly-CSharp
         m_MethodName: OnNextPatient
         m_Mode: 1
