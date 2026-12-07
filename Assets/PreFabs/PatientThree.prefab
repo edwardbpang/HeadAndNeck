@@ -1768,6 +1768,7 @@ GameObject:
   - component: {fileID: 1242806688522195698}
   - component: {fileID: 8001463373124328183}
   - component: {fileID: 970811804299486020}
+  - component: {fileID: 1611640553654063540}
   m_Layer: 0
   m_Name: Pants
   m_TagString: Untagged
@@ -1882,6 +1883,28 @@ MonoBehaviour:
   precomputeOutline: 0
   bakeKeys: []
   bakeValues: []
+--- !u!64 &1611640553654063540
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 939952678043530078}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 7666266049737368757, guid: 89ff4a54077fdf84e953ad486f0b25a0, type: 3}
 --- !u!1 &962974588525617643
 GameObject:
   m_ObjectHideFlags: 0
@@ -3232,6 +3255,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1895171673591962460}
   - component: {fileID: 4933980273654034887}
+  - component: {fileID: 1005186945040613958}
+  - component: {fileID: 193146551950629975}
   m_Layer: 0
   m_Name: Sweatshirt
   m_TagString: Untagged
@@ -3340,6 +3365,46 @@ SkinnedMeshRenderer:
     m_Center: {x: -0.0123536885, y: 0.26650345, z: -0.062144957}
     m_Extent: {x: 0.5495436, y: 0.38687062, z: 0.22956553}
   m_DirtyAABB: 0
+--- !u!64 &1005186945040613958
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1574347893930440047}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 3969711054984917760, guid: 89ff4a54077fdf84e953ad486f0b25a0, type: 3}
+--- !u!114 &193146551950629975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1574347893930440047}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 0, g: 0.043819427, b: 1, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &1590298126490863462
 GameObject:
   m_ObjectHideFlags: 0
@@ -10874,7 +10939,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5142071563339813101}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 9000000, guid: a93958c938e5e1748a292a621bf1fc37, type: 3}
   m_Controller: {fileID: 9100000, guid: f66dd409072df8549b452bc637ab2bb6, type: 2}
   m_CullingMode: 1
@@ -10911,7 +10976,7 @@ Rigidbody:
   m_ImplicitCom: 1
   m_ImplicitTensor: 1
   m_UseGravity: 0
-  m_IsKinematic: 0
+  m_IsKinematic: 1
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
@@ -10928,6 +10993,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerThreeAnimationController
   animator: {fileID: 4829827828360960231}
+  mainCamera: {fileID: 0}
+  cameraAnimator: {fileID: 0}
 --- !u!114 &8421922197846127750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10935,13 +11002,15 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5142071563339813101}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 29fea2b4c8a04d44db0015f5f61562f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManageRaycast
-  obj: {fileID: 939952678043530078}
-  patientAnimator: {fileID: 4829827828360960231}
+  gaitTriggerObj: {fileID: 939952678043530078}
+  fNTriggerObj: {fileID: 5338116550912934241}
+  chknTriggerObj: {fileID: 1574347893930440047}
+  patient: {fileID: 5142071563339813101}
 --- !u!1 &5156745107847986312
 GameObject:
   m_ObjectHideFlags: 0
@@ -11825,6 +11894,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1920737082689618808}
   - component: {fileID: 3224567266774269351}
+  - component: {fileID: 6258415272979658859}
+  - component: {fileID: 2008099078796294286}
   m_Layer: 0
   m_Name: Body
   m_TagString: Untagged
@@ -12012,6 +12083,46 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.0030665398, y: 0.5728099, z: 0.008224763}
     m_Extent: {x: 0.87603575, y: 0.2197743, z: 0.14004126}
   m_DirtyAABB: 0
+--- !u!64 &6258415272979658859
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5338116550912934241}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: 2959467708922500008, guid: 89ff4a54077fdf84e953ad486f0b25a0, type: 3}
+--- !u!114 &2008099078796294286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5338116550912934241}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Outline
+  outlineMode: 0
+  outlineColor: {r: 0, g: 0.043819427, b: 1, a: 1}
+  outlineWidth: 10
+  precomputeOutline: 0
+  bakeKeys: []
+  bakeValues: []
 --- !u!1 &5408111819124511413
 GameObject:
   m_ObjectHideFlags: 0

@@ -514,33 +514,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 426298979}
   m_CullTransparentMesh: 1
---- !u!1 &552058522 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 939952678043530078, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-  m_PrefabInstance: {fileID: 1922711511}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &552058527
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 552058522}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 7666266049737368757, guid: 89ff4a54077fdf84e953ad486f0b25a0, type: 3}
 --- !u!1 &809915030
 GameObject:
   m_ObjectHideFlags: 0
@@ -619,51 +592,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 809915030}
   m_CullTransparentMesh: 1
---- !u!1 &837832261 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1574347893930440047, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-  m_PrefabInstance: {fileID: 1922711511}
-  m_PrefabAsset: {fileID: 0}
---- !u!64 &837832264
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 837832261}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 3969711054984917760, guid: 89ff4a54077fdf84e953ad486f0b25a0, type: 3}
---- !u!114 &837832265
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 837832261}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 0
-  outlineColor: {r: 0, g: 0.043819427, b: 1, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!1 &1011609995
 GameObject:
   m_ObjectHideFlags: 0
@@ -946,72 +874,22 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1116015202}
   m_CullTransparentMesh: 1
---- !u!1 &1296293786 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5142071563339813101, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-  m_PrefabInstance: {fileID: 1922711511}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1296293787 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7350367531288734484, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-  m_PrefabInstance: {fileID: 1922711511}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1296293786}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f747ba5c38955d04db7ebb255da82711, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerThreeAnimationController
 --- !u!95 &1296293789 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 4829827828360960231, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
   m_PrefabInstance: {fileID: 1922711511}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1580712691 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5338116550912934241, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
+--- !u!114 &1296293792 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7350367531288734484, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
   m_PrefabInstance: {fileID: 1922711511}
   m_PrefabAsset: {fileID: 0}
---- !u!64 &1580712694
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1580712691}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 2959467708922500008, guid: 89ff4a54077fdf84e953ad486f0b25a0, type: 3}
---- !u!114 &1580712695
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1580712691}
-  m_Enabled: 0
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
+  m_Script: {fileID: 11500000, guid: f747ba5c38955d04db7ebb255da82711, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 0
-  outlineColor: {r: 0, g: 0.043819427, b: 1, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerThreeAnimationController
 --- !u!1001 &1922711511
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1060,10 +938,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4418626729820900527, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_IsKinematic
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4829827828360960231, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1072,45 +946,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: PatientThree
       objectReference: {fileID: 0}
-    - target: {fileID: 8421922197846127750, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: patient
+    - target: {fileID: 7350367531288734484, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
+      propertyPath: fNBt
       value: 
-      objectReference: {fileID: 1296293786}
-    - target: {fileID: 8421922197846127750, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8421922197846127750, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: fNTriggerObj
+      objectReference: {fileID: 191714450}
+    - target: {fileID: 7350367531288734484, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
+      propertyPath: chknBt
       value: 
-      objectReference: {fileID: 1580712691}
-    - target: {fileID: 8421922197846127750, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: chknTriggerObj
+      objectReference: {fileID: 1116015202}
+    - target: {fileID: 7350367531288734484, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
+      propertyPath: gaitBt
       value: 
-      objectReference: {fileID: 837832261}
-    - target: {fileID: 8421922197846127750, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: gaitTriggerObj
-      value: 
-      objectReference: {fileID: 552058522}
+      objectReference: {fileID: 1943273782}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 5338116550912934241, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1580712694}
-    - targetCorrespondingSourceObject: {fileID: 5338116550912934241, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1580712695}
-    - targetCorrespondingSourceObject: {fileID: 1574347893930440047, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 837832264}
-    - targetCorrespondingSourceObject: {fileID: 1574347893930440047, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 837832265}
-    - targetCorrespondingSourceObject: {fileID: 939952678043530078, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 552058527}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
 --- !u!1 &1943273782
 GameObject:
@@ -1207,9 +1058,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-      - m_Target: {fileID: 1296293787}
-        m_TargetAssemblyTypeName: PlayerThreeAnimationController, Assembly-CSharp
-        m_MethodName: PlayExamAnimations
+      - m_Target: {fileID: 1296293789}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: Play
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1217,6 +1068,54 @@ MonoBehaviour:
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: PatientThreeWalkAnim
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1296293792}
+        m_TargetAssemblyTypeName: PlayerThreeAnimationController, Assembly-CSharp
+        m_MethodName: AddCameraAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1943273782}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 191714450}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1116015202}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &1943273785
