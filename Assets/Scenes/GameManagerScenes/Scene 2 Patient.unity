@@ -254,57 +254,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 38339716726326687, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1549192415145677869, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+    - target: {fileID: 1542231893835269898, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1863811362157752353, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 1863811362157752353, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 175307105}
-    - target: {fileID: 1863811362157752353, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: CurtainTransition
-      objectReference: {fileID: 0}
-    - target: {fileID: 1863811362157752353, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ManageFrontCurtain, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 1863811362157752353, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_FloatArgument
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 2461863935349394066, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+    - target: {fileID: 4072302744335842669, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2739143381271028351, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4621967937145952081, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
-    - target: {fileID: 4974692422441006623, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6372074146144316773, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
       value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8799551642916014484, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 243
       objectReference: {fileID: 0}
     - target: {fileID: 9160483841735621026, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -349,28 +313,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2629989373986172790, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 175307105}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
---- !u!1 &175307104 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2629989373986172790, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-  m_PrefabInstance: {fileID: 175307103}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &175307105
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 175307104}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c1b580c49bc34346becef1b521f2e62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageFrontCurtain
 --- !u!1001 &596425431
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -441,6 +385,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3667646505093594808, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5142071563339813101, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
