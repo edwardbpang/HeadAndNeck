@@ -27,12 +27,12 @@ public class PlayerThreeAnimationController : MonoBehaviour
             fNBt.SetActive(true);
             chknBt.SetActive(true);
         }
-        else
+        /*else
         {
             gaitBt.SetActive(false);
             fNBt.SetActive(false);
             chknBt.SetActive(false);
-        }
+        }*/
 
         UnityEngine.Debug.Log(animator.GetCurrentAnimatorStateInfo(0).fullPathHash);
     }
@@ -43,10 +43,10 @@ public class PlayerThreeAnimationController : MonoBehaviour
         //animator.ResetTrigger("Idle");
     }
 
-    public void AddCameraAnimation()
+    public void AddCameraAnimation(string animationName)
     {
         mainCamera.GetComponent<Animator>().enabled = true;
-        cameraAnimator.Play("MainCameraPtThreeFollowGaitAnim");
+        cameraAnimator.Play(animationName);
     }
 
 }
