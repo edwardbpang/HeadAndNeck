@@ -1767,7 +1767,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1242806688522195698}
   - component: {fileID: 8001463373124328183}
-  - component: {fileID: 970811804299486020}
   - component: {fileID: 1611640553654063540}
   m_Layer: 0
   m_Name: Pants
@@ -1865,24 +1864,6 @@ SkinnedMeshRenderer:
     m_Center: {x: 0.002454199, y: -0.5033691, z: -0.003044799}
     m_Extent: {x: 0.2422784, y: 0.49410582, z: 0.27544057}
   m_DirtyAABB: 0
---- !u!114 &970811804299486020
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 939952678043530078}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 0
-  outlineColor: {r: 0, g: 0.043819427, b: 1, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!64 &1611640553654063540
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -3256,7 +3237,6 @@ GameObject:
   - component: {fileID: 1895171673591962460}
   - component: {fileID: 4933980273654034887}
   - component: {fileID: 1005186945040613958}
-  - component: {fileID: 193146551950629975}
   m_Layer: 0
   m_Name: Sweatshirt
   m_TagString: Untagged
@@ -3387,24 +3367,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 3969711054984917760, guid: 89ff4a54077fdf84e953ad486f0b25a0, type: 3}
---- !u!114 &193146551950629975
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1574347893930440047}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 0
-  outlineColor: {r: 0, g: 0.043819427, b: 1, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!1 &1590298126490863462
 GameObject:
   m_ObjectHideFlags: 0
@@ -10899,7 +10861,6 @@ GameObject:
   - component: {fileID: 4829827828360960231}
   - component: {fileID: 4418626729820900527}
   - component: {fileID: 7350367531288734484}
-  - component: {fileID: 8421922197846127750}
   m_Layer: 0
   m_Name: PatientThree
   m_TagString: Untagged
@@ -10993,24 +10954,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerThreeAnimationController
   animator: {fileID: 4829827828360960231}
-  mainCamera: {fileID: 0}
-  cameraAnimator: {fileID: 0}
---- !u!114 &8421922197846127750
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5142071563339813101}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29fea2b4c8a04d44db0015f5f61562f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageRaycast
-  gaitTriggerObj: {fileID: 939952678043530078}
-  fNTriggerObj: {fileID: 5338116550912934241}
-  chknTriggerObj: {fileID: 1574347893930440047}
-  patient: {fileID: 5142071563339813101}
+  gaitBt: {fileID: 0}
+  fNBt: {fileID: 0}
+  chknBt: {fileID: 0}
+  uIDelay: 13
 --- !u!1 &5156745107847986312
 GameObject:
   m_ObjectHideFlags: 0
@@ -11895,7 +11842,6 @@ GameObject:
   - component: {fileID: 1920737082689618808}
   - component: {fileID: 3224567266774269351}
   - component: {fileID: 6258415272979658859}
-  - component: {fileID: 2008099078796294286}
   m_Layer: 0
   m_Name: Body
   m_TagString: Untagged
@@ -12105,24 +12051,6 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 2959467708922500008, guid: 89ff4a54077fdf84e953ad486f0b25a0, type: 3}
---- !u!114 &2008099078796294286
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5338116550912934241}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fea29bb7c508c244a1f805a5fd3fc4d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Outline
-  outlineMode: 0
-  outlineColor: {r: 0, g: 0.043819427, b: 1, a: 1}
-  outlineWidth: 10
-  precomputeOutline: 0
-  bakeKeys: []
-  bakeValues: []
 --- !u!1 &5408111819124511413
 GameObject:
   m_ObjectHideFlags: 0

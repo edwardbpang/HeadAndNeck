@@ -1,17 +1,23 @@
 using System.Diagnostics;
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using System.Security.Cryptography.X509Certificates;
 
 public class PlayerThreeAnimationController : MonoBehaviour
 {
     [SerializeField] private Animator animator;
-    [SerializeField] private Camera mainCamera;
-    [SerializeField] private Animator cameraAnimator;
+    private Camera mainCamera;
+    private Animator cameraAnimator;
 
+    [Header("C. EX UI Elements")]
     [SerializeField] private GameObject gaitBt;
     [SerializeField] private GameObject fNBt;
     [SerializeField] private GameObject chknBt;
 
-    public bool isClicked = false;
+    [SerializeField] private float uIDelay;
+
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -23,14 +29,7 @@ public class PlayerThreeAnimationController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (cameraAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
-        {
-            gaitBt.SetActive(isClicked);
-            fNBt.SetActive(isClicked);
-            chknBt.SetActive(isClicked);
-
-            UnityEngine.Debug.Log("peepeepoopoo");
-        }
+       
         /*else
         {
             gaitBt.SetActive(false);
@@ -41,10 +40,12 @@ public class PlayerThreeAnimationController : MonoBehaviour
         UnityEngine.Debug.Log(animator.GetCurrentAnimatorStateInfo(0).fullPathHash);
     }
 
-    public void PlayExamAnimations(string exam, bool)
+    public void PlayExamAnimations(string exam)
     {
         animator.Play(exam);
         //animator.ResetTrigger("Idle");
+        StartCoroutine(CameraAnimGo());
+
         
     }
 
@@ -52,6 +53,23 @@ public class PlayerThreeAnimationController : MonoBehaviour
     {
         mainCamera.GetComponent<Animator>().enabled = true;
         cameraAnimator.Play(animationName);
+    }
+
+    private IEnumerator CameraAnimGo()
+    {
+        yield return new WaitForSeconds(uIDelay);
+        UnityEngine.Debug.Log("peepee");
+        if (cameraAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+            {
+                gaitBt.SetActive(true);
+                fNBt.SetActive(true);
+                chknBt.SetActive(true);
+            
+                UnityEngine.Debug.Log("poopoo");
+            }
+
+        
+        
     }
 
 }
