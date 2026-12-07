@@ -11,6 +11,8 @@ public class PlayerThreeAnimationController : MonoBehaviour
     [SerializeField] private GameObject fNBt;
     [SerializeField] private GameObject chknBt;
 
+    public bool isClicked = false;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -21,11 +23,13 @@ public class PlayerThreeAnimationController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (animator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
+        if (cameraAnimator.GetCurrentAnimatorStateInfo(0).IsName("Idle"))
         {
-            gaitBt.SetActive(true);
-            fNBt.SetActive(true);
-            chknBt.SetActive(true);
+            gaitBt.SetActive(isClicked);
+            fNBt.SetActive(isClicked);
+            chknBt.SetActive(isClicked);
+
+            UnityEngine.Debug.Log("peepeepoopoo");
         }
         /*else
         {
@@ -37,10 +41,11 @@ public class PlayerThreeAnimationController : MonoBehaviour
         UnityEngine.Debug.Log(animator.GetCurrentAnimatorStateInfo(0).fullPathHash);
     }
 
-    public void PlayExamAnimations(string exam)
+    public void PlayExamAnimations(string exam, bool)
     {
         animator.Play(exam);
         //animator.ResetTrigger("Idle");
+        
     }
 
     public void AddCameraAnimation(string animationName)
