@@ -8,7 +8,7 @@ public class ManageFrontCurtain : MonoBehaviour
     private IEnumerator coroutine;
     private int nextSceneIndex = 1;
 
-    public void OnClickButton(float seconds)
+    public void CurtainTransition(float seconds)
     {
         //Launch Coroutine
         Debug.Log ("Scene " + (nextSceneIndex + 1) + " of " + SceneManager.sceneCountInBuildSettings);
@@ -18,22 +18,22 @@ public class ManageFrontCurtain : MonoBehaviour
             nextSceneIndex = 0;
             return;
         }
-        coroutine = WaitForTimer(seconds); //usually this would launch this, but for coroutines, need to add a new line to start the coroutine
+        coroutine = CurtainCoroutine(seconds); //usually this would launch this, but for coroutines, need to add a new line to start the coroutine
         StartCoroutine(coroutine);
     }
 
-    IEnumerator WaitForTimer(float seconds)
+    IEnumerator CurtainCoroutine(float seconds)
     {
         Debug.Log ("Time before: " + Time.time);
         Animator curtainAnimator = transform.GetComponent<Animator>();
-        curtainAnimator.SetBool("ActivePatient", false);
+        curtainAnimator.SetBool("PatientActive", false);
         SceneManager.UnloadSceneAsync(nextSceneIndex-1);
         //set up patient scenes by scene index and replace below
-        SceneManager.LoadScene(nextSceneIndex, LoadSceneMode.Additive);
+        SceneManager.LoadScene(10, LoadSceneMode.Additive);
 
         yield return new WaitForSeconds(seconds);
         Debug.Log ("Time after: " + Time.time);
-        curtainAnimator.SetBool("ActivePatient", true);
+        curtainAnimator.SetBool("PatientActive", true);
 
         
     }

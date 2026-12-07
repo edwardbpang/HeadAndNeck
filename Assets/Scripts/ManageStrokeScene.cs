@@ -24,6 +24,6 @@ public class ManageStrokeScene : MonoBehaviour
     {
         Debug.Log("OnSceneLoaded: " + scene.name);
         Debug.Log(mode);
-        ptMaterial = ptAppearance[manageGameManager.patientIndex];
+        ptMaterial = ptAppearance[ManageGameManager.patientIndex];
     }
 }

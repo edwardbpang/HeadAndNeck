@@ -6,11 +6,7 @@ public class ManageGameManager : MonoBehaviour
     public static ManageGameManager instance = null;
     public int nextSceneIndex = 1; //increases scene index to go to the next scene
     private int sceneCount;
-    public int patientIndex = 0;
-    public int patientCount = 3;
-    public static bool pt1Score = false;
-    public static bool pt2Score = false;
-    public static bool pt3Score = false;
+    public static int patientIndex = 0;
     
     void Awake()
     {
@@ -41,7 +37,7 @@ public class ManageGameManager : MonoBehaviour
 
     public void OnNextPatient()
     {
-        if (patientIndex == patientCount)
+        if (patientIndex == 3) //patient count
         {
             SceneManager.LoadScene(7);//feedback
             patientIndex = 0;
@@ -57,37 +53,11 @@ public class ManageGameManager : MonoBehaviour
     public void StrokeAlert()
     {
         SceneManager.LoadScene(6); //scene 6 stroke
-
-        if (patientIndex == 1)
-        {
-            pt1Score = true;
-        }
-        if (patientIndex == 2)
-        {
-            pt2Score = true;
-        }
-        if (patientIndex == 3)
-        {
-            pt3Score = true;
-        }
     }
 
     public void GoHome() 
     {
         SceneManager.LoadScene(5); //scene 5 go home
-
-        if (patientIndex == 1)
-        {
-            pt1Score = false;
-        }
-        if (patientIndex == 2)
-        {
-            pt2Score = false;
-        }
-        if (patientIndex == 3)
-        {
-            pt3Score = false;
-        }
     }
 
 
@@ -95,9 +65,6 @@ public class ManageGameManager : MonoBehaviour
     {
         SceneManager.LoadScene(1); //scene 1 starting scene
         patientIndex = 0;
-        pt1Score = false;
-        pt2Score = false;
-        pt3Score = false;
     }
 
 
