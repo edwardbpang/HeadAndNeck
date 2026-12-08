@@ -39,11 +39,13 @@ public class GameManager : MonoBehaviour
     public void StrokeAlert()
     {
         SceneManager.LoadScene(6); //scene 6 stroke
+        scoreTracker.StrokeCalled();
     }
 
     public void GoHome() 
     {
         SceneManager.LoadScene(5); //scene 5 go home
+        scoreTracker.StrokeNotCalled();
     }
 
 

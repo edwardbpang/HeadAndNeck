@@ -3,9 +3,8 @@ using UnityEngine.SceneManagement;
 
 public class ManageActivePatient : MonoBehaviour
 {
-    public static int patientIndex = 1;
-    [SerializeField] private GameObject curtainSetup;
-    ManageFrontCurtain manageFrontCurtain;
+    public static int patientIndex = 3;
+    ManagePatientScene managePatientScene;
     
     public void OnNextPatient()
     {
@@ -17,7 +16,7 @@ public class ManageActivePatient : MonoBehaviour
         else
         {
             SceneManager.LoadScene(2, LoadSceneMode.Single);
-            manageFrontCurtain.CurtainTransition();
+            //managePatientScene.CurtainTransition();
             patientIndex ++;
         }
     }

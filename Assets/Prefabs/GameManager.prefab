@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 9160483841735621026}
   - component: {fileID: 412447165485753731}
   - component: {fileID: 2961986293218436076}
-  - component: {fileID: 2751780794683859452}
+  - component: {fileID: 4518431528322696001}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -61,8 +61,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e4f20715ab4035643af7ccac678fafb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManageActivePatient
-  curtainSetup: {fileID: 2629989373986172790}
---- !u!114 &2751780794683859452
+--- !u!114 &4518431528322696001
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -71,10 +70,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 4621967937145952081}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c1b580c49bc34346becef1b521f2e62, type: 3}
+  m_Script: {fileID: 11500000, guid: bd89559672fa6fb489087779562c2312, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageFrontCurtain
-  curtainSetup: {fileID: 2629989373986172790}
+  m_EditorClassIdentifier: Assembly-CSharp::ScoreTracker
 --- !u!1 &8484805269355999424
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,10 +256,5 @@ PrefabInstance:
 --- !u!4 &1899898412478130525 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 387167014027508386, guid: 1a73a025382668d4da9f2de398e89c98, type: 3}
-  m_PrefabInstance: {fileID: 2234548284361135103}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2629989373986172790 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4286631580215196809, guid: 1a73a025382668d4da9f2de398e89c98, type: 3}
   m_PrefabInstance: {fileID: 2234548284361135103}
   m_PrefabAsset: {fileID: 0}

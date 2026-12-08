@@ -1224,7 +1224,6 @@ GameObject:
   m_Component:
   - component: {fileID: 623631187}
   - component: {fileID: 623631186}
-  - component: {fileID: 623631188}
   m_Layer: 0
   m_Name: PatientAndBed
   m_TagString: Untagged
@@ -1271,32 +1270,6 @@ Transform:
   - {fileID: 5566534495757784799}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &623631188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 623631185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7157d14a2d160f49bf9e4bdf6d6ff1b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageStrokeScene
-  ptAppearance:
-  - {fileID: 2100000, guid: 2e23e92266a22744e8e12f57361aa1af, type: 2}
-  - {fileID: 0}
-  - {fileID: 2100000, guid: 13aabac9a4b8edf45a53765f981a5824, type: 2}
-  patientAsset:
-  - {fileID: 4763436104822019420}
-  - {fileID: 669939643169823550}
-  - {fileID: 4804833043340424137}
-  - {fileID: 1456876333192819936}
-  - {fileID: 3025929013700032597}
-  - {fileID: 4677204909657147969}
-  - {fileID: 5406366205516253915}
-  camera: {fileID: 5090138656117755400}
-  nextPatientBt: {fileID: 1586419223785033238}
 --- !u!1 &752744857
 GameObject:
   m_ObjectHideFlags: 0
@@ -1411,7 +1384,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6282644148389545098, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6282644148389545098, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: curtainSetup
@@ -1461,7 +1434,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 2751780794683859452, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -3319,7 +3293,7 @@ GameObject:
   - component: {fileID: 6459166713571091907}
   m_Layer: 0
   m_Name: Jaw_Up
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3493,7 +3467,7 @@ GameObject:
   - component: {fileID: 5615810673700658336}
   m_Layer: 0
   m_Name: BrowsOuterLower_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3559,7 +3533,7 @@ GameObject:
   - component: {fileID: 7863136461573837349}
   m_Layer: 0
   m_Name: CheekPuff_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3577,7 +3551,7 @@ GameObject:
   - component: {fileID: 3203954114435373530}
   m_Layer: 0
   m_Name: MouthWhistle_NarrowAdjust_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3619,7 +3593,7 @@ GameObject:
   - component: {fileID: 985979104289137637}
   m_Layer: 0
   m_Name: Jaw_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3989,7 +3963,7 @@ GameObject:
   - component: {fileID: 8598176459510112706}
   m_Layer: 0
   m_Name: Frown_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4015,7 +3989,7 @@ GameObject:
   - component: {fileID: 1632526658624608568}
   m_Layer: 0
   m_Name: BrowsDown_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4033,7 +4007,7 @@ GameObject:
   - component: {fileID: 760910626292927594}
   m_Layer: 0
   m_Name: MouthUp
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4387,7 +4361,7 @@ GameObject:
   - component: {fileID: 8952768559644400777}
   m_Layer: 0
   m_Name: LowerLipIn
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4642,7 +4616,7 @@ GameObject:
   - component: {fileID: 1025862913727302866}
   m_Layer: 0
   m_Name: Jaw_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4909,7 +4883,7 @@ GameObject:
   - component: {fileID: 6276196784588056529}
   m_Layer: 0
   m_Name: Blink_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5157,7 +5131,7 @@ GameObject:
   - component: {fileID: 5451591246712696434}
   m_Layer: 0
   m_Name: UpperLipOut
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5530,7 +5504,7 @@ GameObject:
   - component: {fileID: 8045897001649638035}
   m_Layer: 0
   m_Name: Midmouth_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6135,7 +6109,7 @@ GameObject:
   - component: {fileID: 5662108573593540488}
   m_Layer: 0
   m_Name: JawRotateZ_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6285,7 +6259,7 @@ GameObject:
   - component: {fileID: 8135654248177899836}
   m_Layer: 0
   m_Name: Squint_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6327,7 +6301,7 @@ GameObject:
   - component: {fileID: 2577920175494533609}
   m_Layer: 0
   m_Name: UpperLipUp_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6392,7 +6366,7 @@ GameObject:
   - component: {fileID: 3794911025060120358}
   m_Layer: 0
   m_Name: BrowsDown_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6467,7 +6441,7 @@ GameObject:
   - component: {fileID: 1348312567420187810}
   m_Layer: 0
   m_Name: JawRotateY_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7327,7 +7301,7 @@ GameObject:
   - component: {fileID: 6572853375005799134}
   m_Layer: 0
   m_Name: Blink_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7487,7 +7461,7 @@ GameObject:
   - component: {fileID: 4004089204201181888}
   m_Layer: 0
   m_Name: EyesWide_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7559,7 +7533,7 @@ GameObject:
   - component: {fileID: 2004123869997737075}
   m_Layer: 0
   m_Name: UpperLipUp_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7736,7 +7710,7 @@ GameObject:
   - component: {fileID: 2360681940648799400}
   m_Layer: 0
   m_Name: MouthWhistle_NarrowAdjust_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7823,7 +7797,7 @@ GameObject:
   - component: {fileID: 726918696684901765}
   m_Layer: 0
   m_Name: Smile_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8049,7 +8023,7 @@ GameObject:
   - component: {fileID: 6362622270373621128}
   m_Layer: 0
   m_Name: TongueUp
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8298,7 +8272,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5566534495757784799}
-  - component: {fileID: 5566534495757784800}
   - component: {fileID: 5566534495757784801}
   m_Layer: 0
   m_Name: GenericStrokePatient
@@ -8420,7 +8393,7 @@ GameObject:
   - component: {fileID: 8074570982379769976}
   m_Layer: 0
   m_Name: JawRotateY_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8586,7 +8559,7 @@ GameObject:
   - component: {fileID: 2132884889316060952}
   m_Layer: 0
   m_Name: Squint_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8651,7 +8624,7 @@ GameObject:
   - component: {fileID: 1991197233344207025}
   m_Layer: 0
   m_Name: JawForeward
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8685,7 +8658,7 @@ GameObject:
   - component: {fileID: 6806290163487349517}
   m_Layer: 0
   m_Name: Smile_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8810,7 +8783,7 @@ GameObject:
   - component: {fileID: 2081504070023638993}
   m_Layer: 0
   m_Name: MouthNarrow_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8828,7 +8801,7 @@ GameObject:
   - component: {fileID: 7336984548803257376}
   m_Layer: 0
   m_Name: LowerLipDown_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8846,7 +8819,7 @@ GameObject:
   - component: {fileID: 3129353152916806457}
   m_Layer: 0
   m_Name: EyesWide_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -8874,25 +8847,6 @@ Transform:
   - {fileID: 162460414656529428}
   m_Father: {fileID: 623631187}
   m_LocalEulerAnglesHint: {x: -90, y: 180, z: 0}
---- !u!114 &5566534495757784800
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5047300486746180709}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7157d14a2d160f49bf9e4bdf6d6ff1b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageStrokeScene
-  ptAppearance:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 2100000, guid: 13aabac9a4b8edf45a53765f981a5824, type: 2}
-  patientAsset: []
-  camera: {fileID: 0}
-  nextPatientBt: {fileID: 0}
 --- !u!23 &5566534495757784801
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -9192,7 +9146,7 @@ GameObject:
   - component: {fileID: 7602310802865184333}
   m_Layer: 0
   m_Name: MouthNarrow_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9274,7 +9228,7 @@ GameObject:
   - component: {fileID: 1893200449344006831}
   m_Layer: 0
   m_Name: MouthOpen
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9307,7 +9261,7 @@ GameObject:
   - component: {fileID: 8859485069495717793}
   m_Layer: 0
   m_Name: NoseScrunch_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9343,7 +9297,7 @@ GameObject:
   - component: {fileID: 4970678179837830621}
   m_Layer: 0
   m_Name: CheekPuff_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9664,7 +9618,7 @@ GameObject:
   - component: {fileID: 5082429654504235329}
   m_Layer: 0
   m_Name: BrowsOuterLower_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9698,7 +9652,7 @@ GameObject:
   - component: {fileID: 6274893080020101466}
   m_Layer: 0
   m_Name: UpperLipIn
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -9967,7 +9921,7 @@ GameObject:
   - component: {fileID: 8203383161221787189}
   m_Layer: 0
   m_Name: Jaw_Down
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10104,7 +10058,7 @@ GameObject:
   - component: {fileID: 1502022166745728499}
   m_Layer: 0
   m_Name: Midmouth_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10161,7 +10115,7 @@ GameObject:
   - component: {fileID: 3816206563771241041}
   m_Layer: 0
   m_Name: BrowsUp_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10477,7 +10431,7 @@ GameObject:
   - component: {fileID: 9101452592913620016}
   m_Layer: 0
   m_Name: BrowsIn_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10609,7 +10563,7 @@ GameObject:
   - component: {fileID: 6083023570741814353}
   m_Layer: 0
   m_Name: BrowsUp_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -10839,7 +10793,7 @@ GameObject:
   - component: {fileID: 6788406871532076020}
   m_Layer: 0
   m_Name: JawBackward
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11111,7 +11065,7 @@ GameObject:
   - component: {fileID: 9044926823477849381}
   m_Layer: 0
   m_Name: BrowsIn_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11191,6 +11145,7 @@ GameObject:
   - component: {fileID: 366455518639523093}
   - component: {fileID: 2905361190851581453}
   - component: {fileID: 8136478329634817872}
+  - component: {fileID: 8136478329634817873}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -11401,7 +11356,7 @@ GameObject:
   - component: {fileID: 2070485289163585174}
   m_Layer: 0
   m_Name: MouthDown
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11500,7 +11455,7 @@ GameObject:
   - component: {fileID: 7396310710922489748}
   m_Layer: 0
   m_Name: JawRotateZ_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11782,7 +11737,7 @@ GameObject:
   - component: {fileID: 6312398385906921240}
   m_Layer: 0
   m_Name: LowerLipOut
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11889,6 +11844,32 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8136478329634817873
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7575381262358802626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7157d14a2d160f49bf9e4bdf6d6ff1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ManageStrokeScene
+  ptAppearance:
+  - {fileID: 2100000, guid: 86b229bd5dc90d640a5df9d92b24652b, type: 2}
+  - {fileID: 2100000, guid: 31df0b03068c9884c8d7fd391775bd17, type: 2}
+  - {fileID: 2100000, guid: 13aabac9a4b8edf45a53765f981a5824, type: 2}
+  patientAsset:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  patientBed: {fileID: 623631185}
+  nextPatientBt: {fileID: 1586419223785033238}
 --- !u!4 &8146010776446738749
 Transform:
   m_ObjectHideFlags: 0
@@ -12168,7 +12149,7 @@ GameObject:
   - component: {fileID: 948866129776479610}
   m_Layer: 0
   m_Name: NoseScrunch_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12259,7 +12240,7 @@ GameObject:
   - component: {fileID: 1163127618561838922}
   m_Layer: 0
   m_Name: LowerLipDown_Right
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -12324,7 +12305,7 @@ GameObject:
   - component: {fileID: 7206266505767244240}
   m_Layer: 0
   m_Name: Frown_Left
-  m_TagString: Patient
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -129,16 +129,28 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1542231893835269898, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2751780794683859452, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4072302744335842669, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4621967937145952081, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_Name
       value: GameManager
       objectReference: {fileID: 0}
+    - target: {fileID: 6282644148389545098, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6282644148389545098, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+      propertyPath: curtainSetup
+      value: 
+      objectReference: {fileID: 13910056}
     - target: {fileID: 6372074146144316773, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -188,6 +200,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+--- !u!1 &13910056 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2629989373986172790, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+  m_PrefabInstance: {fileID: 13910055}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &76581268
 GameObject:
   m_ObjectHideFlags: 0
@@ -1811,17 +1828,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5521143655040970130}
   m_CullTransparentMesh: 1
---- !u!114 &6282644148214365653 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6282644148389545098, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-  m_PrefabInstance: {fileID: 13910055}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c1b580c49bc34346becef1b521f2e62, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageFrontCurtain
 --- !u!114 &6530879707545853724
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2172,7 +2178,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6282644148214365653}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: ManageFrontCurtain, Assembly-CSharp
         m_MethodName: OnClickButton
         m_Mode: 4
@@ -2210,7 +2216,7 @@ Transform:
   m_GameObject: {fileID: 7575381261357640938}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -131.23477, y: 30.00002, z: -563.3922}
+  m_LocalPosition: {x: -131.23477, y: 29.38, z: -563.3922}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
