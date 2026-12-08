@@ -35,7 +35,7 @@ AnimatorStateTransition:
   m_Name: 
   m_Conditions:
   - m_ConditionMode: 1
-    m_ConditionEvent: SceneLoaded
+    m_ConditionEvent: MoveCamera
     m_EventTreshold: 0
   m_DstStateMachine: {fileID: 0}
   m_DstState: {fileID: -8589866071596862578}
@@ -112,7 +112,7 @@ AnimatorController:
   m_Name: StrokeCamera
   serializedVersion: 5
   m_AnimatorParameters:
-  - m_Name: SceneLoaded
+  - m_Name: MoveCamera
     m_Type: 9
     m_DefaultFloat: 0
     m_DefaultInt: 0
