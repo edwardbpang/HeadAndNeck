@@ -9,6 +9,7 @@ TagManager:
   - PhysicalExamUI
   - ImagingUI
   - MainUI
+  - MonitorScreen
   layers:
   - Default
   - TransparentFX

@@ -7,9 +7,9 @@ public class ManagePatientRoomScene : MonoBehaviour
 {
     private Animator curtainAnimator;
     private Animator cameraAnimator;
-    private GameObject physicalExamPanel;
-    private GameObject imagingPanel;
-    private GameObject mainUIPanel;
+    public GameObject physicalExamPanel;
+    public GameObject imagingPanel;
+    public GameObject mainUIPanel;
 
     void OnEnable()
     {
@@ -35,7 +35,7 @@ public class ManagePatientRoomScene : MonoBehaviour
             cameraAnimator = GetComponent<Animator>();//script is component of camera
         }
         StartCoroutine(LoadNextPatient());
-        StartCoroutine(ShowExamBts(4f));//until end of LoadNextPatient
+        StartCoroutine(ShowExamBts(3f));//until end of LoadNextPatient
 
         Debug.Log("CRend");
     }
@@ -48,7 +48,7 @@ public class ManagePatientRoomScene : MonoBehaviour
             SceneManager.LoadScene(ManageActivePatient.patientIndex + 6, LoadSceneMode.Additive);
         }
         yield return null;
-        //wait a frame for scene to load, then disable UI panels as curtain is closed
+        //wait a frame for scene to load, then populate UI panels
         if (physicalExamPanel == null)
         {
             physicalExamPanel = GameObject.FindGameObjectWithTag("PhysicalExamUI");
@@ -62,9 +62,16 @@ public class ManagePatientRoomScene : MonoBehaviour
             mainUIPanel = GameObject.FindGameObjectWithTag("MainUI");
         }
 
-        imagingPanel.SetActive(false);
-        physicalExamPanel.SetActive(false);
-        yield return new WaitForSeconds(2f);
+        if (imagingPanel != null && imagingPanel.activeSelf)
+        {
+            imagingPanel.SetActive(false);
+        }
+        if (physicalExamPanel != null && physicalExamPanel.activeSelf)
+        {
+            physicalExamPanel.SetActive(false);
+        }
+   
+        yield return new WaitForSeconds(1f);
 
         curtainAnimator.SetBool("PatientActive", true); //open curtain
         yield return new WaitForSeconds(0.5f);
@@ -81,12 +88,15 @@ public class ManagePatientRoomScene : MonoBehaviour
     IEnumerator ShowExamBts(float delay)
     {
         cameraAnimator.SetBool("ImagingActive", false);
-        imagingPanel.SetActive(false);
+        if (imagingPanel != null && imagingPanel.activeSelf)
+        {
+            imagingPanel.SetActive(false);
+        }
         yield return new WaitForSeconds(delay);
         physicalExamPanel.SetActive(true);
     }
 
-        public void FurtherTests()
+    public void FurtherTests()
     {
         StartCoroutine(ImagingSequence());
     }
