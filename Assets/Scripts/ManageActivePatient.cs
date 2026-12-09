@@ -16,7 +16,6 @@ public class ManageActivePatient : MonoBehaviour
         else
         {
             SceneManager.LoadScene(2, LoadSceneMode.Single);
-            //managePatientScene.CurtainTransition();
             patientIndex ++;
         }
     }

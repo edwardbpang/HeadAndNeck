@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+using System.Collections;
 
 public class GameManager : MonoBehaviour
 {
@@ -31,10 +33,15 @@ public class GameManager : MonoBehaviour
 
     public void OnStartGame()
     {
-        SceneManager.LoadScene(2);
         ManageActivePatient.patientIndex = 1;
+        StartCoroutine(StartSequence());
     }
 
+    public IEnumerator StartSequence()
+    {
+        yield return new WaitForSeconds(2f);
+        SceneManager.LoadScene(2);
+    }
 
     public void StrokeAlert()
     {
@@ -53,6 +60,11 @@ public class GameManager : MonoBehaviour
     {
         SceneManager.LoadScene(1); //scene 1 starting scene
         scoreTracker.ResetScore();
+    }
+
+    public void OnExitGame()
+    {
+        Application.Quit();
     }
 
 

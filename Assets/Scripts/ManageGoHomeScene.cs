@@ -56,6 +56,7 @@ public class ManageGoHomeScene : MonoBehaviour
 
     private IEnumerator GoHomeCoroutine()
     {
+        Debug.Log("Coroutine active");
         Animator goHomeAnimator = patient.GetComponent<Animator>();//patient leaving animation and ED doors
         cameraAnimator.SetBool("TurnCamera", true);
         goHomeAnimator.SetTrigger("GoHomeTrigger");

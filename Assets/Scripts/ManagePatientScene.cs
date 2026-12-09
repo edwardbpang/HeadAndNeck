@@ -17,6 +17,10 @@ public class ManagePatientScene : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        if (scene.buildIndex != 2)
+        {
+            return;
+        }
         Debug.Log(ManageActivePatient.patientIndex);
         //SceneManager.UnloadSceneAsync(~2);
         if (curtainSetup == null)
