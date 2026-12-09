@@ -1440,9 +1440,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: '"Doc, yagotta help me! I hav''n been feelin'' good fer days -- s''like
-    my balance ez worse than usual an ah keep vomitin''. It feels like vertigo but
-    sometimes s''like I got double vision on top o'' it all! Woe is me!"'
+  m_text: '"INSERT COMPLAINT HERE"'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d19baf3a883c28946ad4e100aef11a4c, type: 2}
   m_sharedMaterial: {fileID: 6646896047388654100, guid: d19baf3a883c28946ad4e100aef11a4c, type: 2}
