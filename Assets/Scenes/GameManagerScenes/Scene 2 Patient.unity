@@ -544,6 +544,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: BtUICanvas
       objectReference: {fileID: 0}
+    - target: {fileID: 8641271481690744246, guid: c5c73d9c10dbe4953b0264da5b7bc9e5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 5949079688330550129, guid: c5c73d9c10dbe4953b0264da5b7bc9e5, type: 3}
     m_RemovedGameObjects: []
