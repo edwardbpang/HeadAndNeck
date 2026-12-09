@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
-public class ManagePatientScene : MonoBehaviour
+public class ManagePatientRoomScene : MonoBehaviour
 {
     Coroutine loadNextPatient;
     private Animator curtainAnimator;
@@ -47,11 +47,12 @@ public class ManagePatientScene : MonoBehaviour
         }
         yield return new WaitForSeconds(delay);
         curtainAnimator.SetBool("PatientActive", true); //open curtain
-        cameraAnimator.enabled = true;
+        yield return new WaitForSeconds(0.5f);
+        cameraAnimator.enabled = true;//zoom into room
     }
 
-    IEnumerator HPISpeak()
+    IEnumerator HPISpeechUI()
     {
-        
+        yield break;
     }
 }

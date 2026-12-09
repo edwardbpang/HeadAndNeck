@@ -154,7 +154,7 @@ PrefabInstance:
     - target: {fileID: 6282644148389545098, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: curtainSetup
       value: 
-      objectReference: {fileID: 13910056}
+      objectReference: {fileID: 0}
     - target: {fileID: 6372074146144316773, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -208,11 +208,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
---- !u!1 &13910056 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2629989373986172790, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
-  m_PrefabInstance: {fileID: 13910055}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &76581268
 GameObject:
   m_ObjectHideFlags: 0
@@ -615,7 +610,7 @@ Transform:
   m_GameObject: {fileID: 7575381261357640938}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -131.23477, y: 29.38, z: -565.46}
+  m_LocalPosition: {x: -131.23477, y: 30.7, z: -569.83}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -630,9 +625,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7575381261357640938}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9c1b580c49bc34346becef1b521f2e62, type: 3}
+  m_Script: {fileID: 11500000, guid: 8c2fba7cf31e3564191e3948ce64e669, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManagePatientScene
+  m_EditorClassIdentifier: Assembly-CSharp::ManagePatientRoomScene
   curtainSetup: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
