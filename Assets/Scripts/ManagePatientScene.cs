@@ -7,6 +7,7 @@ public class ManagePatientScene : MonoBehaviour
 {
     Coroutine loadNextPatient;
     private Animator curtainAnimator;
+    private Animator cameraAnimator;
     [SerializeField] private GameObject curtainSetup;
     Coroutine curtainSequence;
 
@@ -17,12 +18,15 @@ public class ManagePatientScene : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        Debug.Log(ManageActivePatient.patientIndex);
+
         if (scene.buildIndex != 2)
         {
             return;
         }
-        Debug.Log(ManageActivePatient.patientIndex);
-        //SceneManager.UnloadSceneAsync(~2);
+
+        cameraAnimator = GetComponent<Animator>();
+
         if (curtainSetup == null)
         {
             curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
@@ -33,7 +37,7 @@ public class ManagePatientScene : MonoBehaviour
 
     IEnumerator LoadNextPatient(float delay)
     {
-        //GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
+        GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
         curtainAnimator = curtainSetup.GetComponent<Animator>();
         curtainAnimator.SetBool("PatientActive", false); //close curtain
         if (ManageActivePatient.patientIndex!=0)
@@ -43,5 +47,11 @@ public class ManagePatientScene : MonoBehaviour
         }
         yield return new WaitForSeconds(delay);
         curtainAnimator.SetBool("PatientActive", true); //open curtain
+        cameraAnimator.enabled = true;
+    }
+
+    IEnumerator HPISpeak()
+    {
+        
     }
 }

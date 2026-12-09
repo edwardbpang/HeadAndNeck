@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 809915033}
   - component: {fileID: 809915032}
   m_Layer: 6
-  m_Name: Panel
+  m_Name: PhysicalExamPanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -510,7 +510,7 @@ GameObject:
   - component: {fileID: 1990357320}
   - component: {fileID: 1990357319}
   m_Layer: 6
-  m_Name: Canvas
+  m_Name: PatientThreePanel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -1224,7 +1224,7 @@ Animator:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1349695753}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 33fbd90bedb9bd740aa94083b760ce9e, type: 2}
   m_CullingMode: 0
@@ -1372,7 +1372,7 @@ MonoBehaviour:
   - {fileID: 1941237985}
   - {fileID: 1995485203}
   - {fileID: 927697299}
-  patient: {fileID: 927697299}
+  patient: {fileID: 0}
   nextPatientBt: {fileID: 142289413}
   slidingDoors: {fileID: 4602471342334015302}
 --- !u!1 &1750568631

@@ -22,11 +22,11 @@ public class ManageHyperlinks : MonoBehaviour
 
     public void ElliHyperlink()
     {
-
+        Application.OpenURL("https://youtu.be/cE0wfjsybIQ?list=RDcE0wfjsybIQ&t=67");
     }
 
     public void EdHyperLink()
     {
-
+        //Application.OpenURL("");
     }
 }
