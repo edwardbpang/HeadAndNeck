@@ -5,11 +5,11 @@ using UnityEngine.SceneManagement;
 
 public class ManagePatientRoomScene : MonoBehaviour
 {
-    Coroutine loadNextPatient;
     private Animator curtainAnimator;
     private Animator cameraAnimator;
-    [SerializeField] private GameObject curtainSetup;
-    Coroutine curtainSequence;
+    private GameObject physicalExamPanel;
+    private GameObject imagingPanel;
+    private GameObject mainUIPanel;
 
     void OnEnable()
     {
@@ -25,29 +25,50 @@ public class ManagePatientRoomScene : MonoBehaviour
             return;
         }
 
-        cameraAnimator = GetComponent<Animator>();
-
-        if (curtainSetup == null)
+        if (curtainAnimator == null)
         {
-            curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
+            GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
+            curtainAnimator = curtainSetup.GetComponent<Animator>();
         }
-        StartCoroutine(LoadNextPatient(2f));
+        if (cameraAnimator == null)
+        {
+            cameraAnimator = GetComponent<Animator>();//script is component of camera
+        }
+        StartCoroutine(LoadNextPatient());
+        StartCoroutine(ShowExamBts(4f));//until end of LoadNextPatient
+
         Debug.Log("CRend");
     }
 
-    IEnumerator LoadNextPatient(float delay)
+    IEnumerator LoadNextPatient()
     {
-        GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
-        curtainAnimator = curtainSetup.GetComponent<Animator>();
         curtainAnimator.SetBool("PatientActive", false); //close curtain
         if (ManageActivePatient.patientIndex!=0)
         {
             SceneManager.LoadScene(ManageActivePatient.patientIndex + 6, LoadSceneMode.Additive);
-            Debug.Log("CRactive");
         }
-        yield return new WaitForSeconds(delay);
+        yield return null;
+        //wait a frame for scene to load, then disable UI panels as curtain is closed
+        if (physicalExamPanel == null)
+        {
+            physicalExamPanel = GameObject.FindGameObjectWithTag("PhysicalExamUI");
+        }
+        if (imagingPanel == null)
+        {
+            imagingPanel = GameObject.FindGameObjectWithTag("ImagingUI");
+        }
+        if (mainUIPanel == null)
+        {
+            mainUIPanel = GameObject.FindGameObjectWithTag("MainUI");
+        }
+
+        imagingPanel.SetActive(false);
+        physicalExamPanel.SetActive(false);
+        yield return new WaitForSeconds(2f);
+
         curtainAnimator.SetBool("PatientActive", true); //open curtain
         yield return new WaitForSeconds(0.5f);
+
         cameraAnimator.enabled = true;//zoom into room
     }
 
@@ -55,4 +76,34 @@ public class ManagePatientRoomScene : MonoBehaviour
     {
         yield break;
     }
+    
+
+    IEnumerator ShowExamBts(float delay)
+    {
+        cameraAnimator.SetBool("ImagingActive", false);
+        imagingPanel.SetActive(false);
+        yield return new WaitForSeconds(delay);
+        physicalExamPanel.SetActive(true);
+    }
+
+        public void FurtherTests()
+    {
+        StartCoroutine(ImagingSequence());
+    }
+
+    IEnumerator ImagingSequence()
+    {
+        physicalExamPanel.SetActive(false);
+        mainUIPanel.SetActive(false);
+        yield return new WaitForSeconds(0.5f);
+        cameraAnimator.SetBool("ImagingActive", true);
+        yield return new WaitForSeconds(1.5f);
+        imagingPanel.SetActive(true);
+    }
+
+    public void BackToPhysicalExam()
+    {
+        StartCoroutine(ShowExamBts(2f));
+    }
+
 }

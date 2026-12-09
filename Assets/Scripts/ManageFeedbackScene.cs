@@ -11,7 +11,7 @@ public class ManageFeedbackScene : MonoBehaviour
     [SerializeField] private GameObject[] patientFeedbackIcon;
     public Sprite[] answerIcon = new Sprite[2]; //0 = correct, 1 = incorrect
 
-    [SerializeField] private GameObject restartBt;
+    [SerializeField] private GameObject panelRestartExit;
 
 
     void OnEnable()
@@ -75,7 +75,7 @@ public class ManageFeedbackScene : MonoBehaviour
             }
             yield return new WaitForSeconds(delay);
         }
-        restartBt.SetActive(true);
+        panelRestartExit.SetActive(true);
     }
 
 }
