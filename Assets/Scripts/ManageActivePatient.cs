@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class ManageActivePatient : MonoBehaviour
 {
-    public static int patientIndex = 3;
+    public static int patientIndex = 1;
     ManagePatientRoomScene managePatientRoomScene;
     
     public void OnNextPatient()
