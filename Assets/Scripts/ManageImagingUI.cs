@@ -11,20 +11,36 @@ public class ManageImagingUI : MonoBehaviour
     public GameObject leaveBlank; //Main Camera
     [SerializeField] private Sprite[] patientImages;
     public GameObject imageFrame;
+    public GameObject radNote;
+    public GameObject imagingBtText;
+    public GameObject radNoteBtText;
     private int currentImageIndex = 0;
 
     void OnEnable()
     {
-        if (ManageActivePatient.patientIndex == 1)
-        {
-            return;
-        }
-        
+        imageFrame.SetActive(false);
+        radNote.SetActive(false);        
     }
 
     void Update()
     {
         imageFrame.GetComponent<Image>().sprite = patientImages[currentImageIndex];
+    }
+
+    public void CTButton()
+    {
+        imagingBtText.SetActive(true);
+        radNote.SetActive(false);
+        imageFrame.SetActive(!imageFrame.activeSelf);
+        radNoteBtText.SetActive(false);
+    }
+
+    public void RadNoteButton()
+    {
+        imagingBtText.SetActive(true);
+        imageFrame.SetActive(false);
+        radNote.SetActive(!radNote.activeSelf);
+        radNoteBtText.SetActive(false);
     }
 
     public void ScrollImage()
