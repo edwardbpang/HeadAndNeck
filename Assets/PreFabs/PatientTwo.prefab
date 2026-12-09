@@ -57,7 +57,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2e23e92266a22744e8e12f57361aa1af, type: 2}
+  - {fileID: 2100000, guid: 31df0b03068c9884c8d7fd391775bd17, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1456,7 +1456,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2e23e92266a22744e8e12f57361aa1af, type: 2}
+  - {fileID: 2100000, guid: 31df0b03068c9884c8d7fd391775bd17, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4657,7 +4657,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2e23e92266a22744e8e12f57361aa1af, type: 2}
+  - {fileID: 2100000, guid: 31df0b03068c9884c8d7fd391775bd17, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -4847,7 +4847,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2e23e92266a22744e8e12f57361aa1af, type: 2}
+  - {fileID: 2100000, guid: 31df0b03068c9884c8d7fd391775bd17, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7283,7 +7283,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2e23e92266a22744e8e12f57361aa1af, type: 2}
+  - {fileID: 2100000, guid: 31df0b03068c9884c8d7fd391775bd17, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7939,7 +7939,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2e23e92266a22744e8e12f57361aa1af, type: 2}
+  - {fileID: 2100000, guid: 31df0b03068c9884c8d7fd391775bd17, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -8742,7 +8742,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4409010090196791978}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9998474, z: -0, w: 0.017470462}
+  m_LocalRotation: {x: 0, y: -0.9998474, z: 0, w: 0.01746996}
   m_LocalPosition: {x: 0.053, y: 0.00000011920929, z: -7.683}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -17846,7 +17846,7 @@ SkinnedMeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2e23e92266a22744e8e12f57361aa1af, type: 2}
+  - {fileID: 2100000, guid: 31df0b03068c9884c8d7fd391775bd17, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
