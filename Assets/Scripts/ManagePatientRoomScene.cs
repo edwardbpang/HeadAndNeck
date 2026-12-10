@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using System.Reflection;
 
 public class ManagePatientRoomScene : MonoBehaviour
 {
@@ -12,6 +13,9 @@ public class ManagePatientRoomScene : MonoBehaviour
     public GameObject imagingPanel;
     public GameObject mainUIPanel;
 
+    [SerializeField] private Animator patientAnimator;
+    [SerializeField] private GameObject patient;
+
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
@@ -19,7 +23,7 @@ public class ManagePatientRoomScene : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Debug.Log(ManageActivePatient.patientIndex);
+        Debug.Log(ScoreTracker.patientIndex);
 
         if (scene.buildIndex != 2)
         {
@@ -42,9 +46,9 @@ public class ManagePatientRoomScene : MonoBehaviour
     {
         curtainAnimator.SetBool("PatientActive", false); //close curtain
         yield return new WaitForSeconds(2f);
-        if (ManageActivePatient.patientIndex!=0)
+        if (ScoreTracker.patientIndex!=0)
         {
-            SceneManager.LoadScene(ManageActivePatient.patientIndex + 6, LoadSceneMode.Additive);
+            SceneManager.LoadScene(ScoreTracker.patientIndex + 6, LoadSceneMode.Additive);
         }
         yield return null;
         //wait a frame for scene to load, then populate UI panels
@@ -60,13 +64,25 @@ public class ManagePatientRoomScene : MonoBehaviour
         {
             mainUIPanel = GameObject.FindGameObjectWithTag("MainUI");
         }
-        imagingPanel.SetActive(false); 
-        physicalExamPanel.SetActive(false);
 
+        if (imagingPanel != null && imagingPanel.activeSelf)
+        {
+            imagingPanel.SetActive(false);
+        }
+        if (physicalExamPanel != null && physicalExamPanel.activeSelf)
+        {
+            physicalExamPanel.SetActive(false);
+        }
         if (dialoguePanel == null)
         {
             dialoguePanel = GameObject.FindGameObjectWithTag("DialogueBox");
         }
+
+        patient = GameObject.FindGameObjectWithTag("Patient");
+
+        patientAnimator = patient.GetComponent<Animator>();
+
+        patientAnimator.enabled = true;
     }
 
 
@@ -93,6 +109,7 @@ public class ManagePatientRoomScene : MonoBehaviour
         }
         yield return new WaitForSeconds(delay);
         physicalExamPanel.SetActive(true);
+        mainUIPanel.SetActive(true);
     }
 
     public void FurtherTests()
@@ -104,6 +121,7 @@ public class ManagePatientRoomScene : MonoBehaviour
     {
         physicalExamPanel.SetActive(false);
         mainUIPanel.SetActive(false);
+        dialoguePanel.SetActive(false);
         yield return new WaitForSeconds(0.5f);
         cameraAnimator.SetBool("ImagingActive", true);
         yield return new WaitForSeconds(1.5f);
@@ -113,6 +131,8 @@ public class ManagePatientRoomScene : MonoBehaviour
     public void BackToPhysicalExam()
     {
         StartCoroutine(ShowExamBts(2f));
+        dialoguePanel.SetActive(true);
+        mainUIPanel.SetActive(true);
     }
 
 }
