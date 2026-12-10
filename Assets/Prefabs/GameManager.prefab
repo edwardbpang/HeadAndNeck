@@ -9,9 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 9160483841735621026}
-  - component: {fileID: 412447165485753731}
-  - component: {fileID: 2961986293218436076}
   - component: {fileID: 4518431528322696001}
+  - component: {fileID: 6376392134771517384}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameManager
@@ -36,31 +35,6 @@ Transform:
   - {fileID: 7795185620669299544}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &412447165485753731
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4621967937145952081}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 38db00e4fe9cb3d46aec44c4705e5f6c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  nextSceneIndex: 1
---- !u!114 &2961986293218436076
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4621967937145952081}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e4f20715ab4035643af7ccac678fafb5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageActivePatient
 --- !u!114 &4518431528322696001
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -73,6 +47,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd89559672fa6fb489087779562c2312, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreTracker
+--- !u!114 &6376392134771517384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4621967937145952081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38db00e4fe9cb3d46aec44c4705e5f6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
 --- !u!1 &8484805269355999424
 GameObject:
   m_ObjectHideFlags: 0
