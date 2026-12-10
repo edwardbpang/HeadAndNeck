@@ -127,9 +127,17 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 172448032710745158, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1542231893835269898, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2652401095333462627, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2751780794683859452, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_Enabled
