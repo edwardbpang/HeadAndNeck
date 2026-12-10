@@ -7,7 +7,6 @@ public class ManageGoHomeScene : MonoBehaviour
 {
     [SerializeField] GameObject[] patientAsset;
     public GameObject patient;
-    private Coroutine goHomeSequence;
     [SerializeField] private GameObject nextPatientBt;
     [SerializeField] private GameObject goToFeedbackBt;
     [SerializeField] private GameObject slidingDoors;
@@ -18,9 +17,6 @@ public class ManageGoHomeScene : MonoBehaviour
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
-        GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
-        curtainAnimator = curtainSetup.GetComponent<Animator>();
-        
     }
 
     void OnDisable()

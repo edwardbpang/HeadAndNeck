@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9160483841735621026}
   - component: {fileID: 4518431528322696001}
-  - component: {fileID: 6376392134771517384}
+  - component: {fileID: 1438067830617861579}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: GameManager
@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd89559672fa6fb489087779562c2312, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreTracker
---- !u!114 &6376392134771517384
+--- !u!114 &1438067830617861579
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -204,7 +204,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9077479593385347830, guid: 56dc6468d9e95e645a381467791734ba, type: 3}
       propertyPath: m_Name
-      value: EDwithCurtainsUSETHISONE
+      value: EDwithCurtains
       objectReference: {fileID: 0}
     - target: {fileID: 9077479593385347830, guid: 56dc6468d9e95e645a381467791734ba, type: 3}
       propertyPath: m_TagString

@@ -24,7 +24,7 @@ public class ScoreTracker : MonoBehaviour
     public static void ResetScore()
     {
         patientIndex = 0;
-        for (int i =0; i < userResponse.Length; i++)
+        for (int i = 0; i < userResponse.Length - 1; i++)
         {
             userResponse[i] = false;
         }
