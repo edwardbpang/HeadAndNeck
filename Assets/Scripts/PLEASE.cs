@@ -19,4 +19,17 @@ public class PLEASE : MonoBehaviour
     {
         Application.Quit();
     }
+
+    public void OnNextPatient()
+    {
+        GameObject gameManager = GameObject.FindGameObjectWithTag("GameManager");
+        gameManager.GetComponent<ManageActivePatient>().OnNextPatient();
+    }
+
+    public void RestartGame()
+    {
+        GameObject gameManager = GameObject.FindGameObjectWithTag("GameManager");
+        gameManager.GetComponent<GameManager>().RestartGame();
+    }
+
 }
