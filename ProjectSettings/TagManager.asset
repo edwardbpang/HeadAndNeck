@@ -8,9 +8,10 @@ TagManager:
   - EmergencyDepartment
   - PhysicalExamUI
   - ImagingUI
-  - MainUI
   - MonitorScreen
   - DialogueBox
+  - MainExamUI
+  - MainUI
   layers:
   - Default
   - TransparentFX
