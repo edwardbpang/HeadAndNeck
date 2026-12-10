@@ -199,12 +199,20 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4829827828360960231, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: f66dd409072df8549b452bc637ab2bb6, type: 2}
     - target: {fileID: 5142071563339813101, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: m_Name
       value: PatientThree
       objectReference: {fileID: 0}
     - target: {fileID: 6073986895129309663, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6258415272979658859, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7350367531288734484, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
@@ -1490,6 +1498,9 @@ MonoBehaviour:
   leaveBlank: {fileID: 0}
   patientImages: []
   imageFrame: {fileID: 0}
+  radNote: {fileID: 0}
+  imagingBtText: {fileID: 0}
+  radNoteBtText: {fileID: 0}
 --- !u!114 &5576482238248870224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1582,7 +1593,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1618689701379349129}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2473119437621637656}
+        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
+        m_MethodName: Play
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: MinimizedWindowToChartAnim
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &6524304987697049419
 MonoBehaviour:
   m_ObjectHideFlags: 0
