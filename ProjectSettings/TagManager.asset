@@ -12,6 +12,7 @@ TagManager:
   - DialogueBox
   - MainExamUI
   - MainUI
+  - GameManager
   layers:
   - Default
   - TransparentFX

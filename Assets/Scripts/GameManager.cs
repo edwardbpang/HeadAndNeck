@@ -46,20 +46,20 @@ public class GameManager : MonoBehaviour
 
     public void StrokeAlert()
     {
-        SceneManager.LoadScene(3, LoadSceneMode.Single); //scene 3 stroke
+        SceneManager.LoadScene(3); //scene 3 stroke
         scoreTracker.StrokeCalled();
     }
 
     public void GoHome() 
     {
-        SceneManager.LoadScene(4, LoadSceneMode.Single); //scene 4 go home
+        SceneManager.LoadScene(4); //scene 4 go home
         scoreTracker.StrokeNotCalled();
     }
 
 
     public void RestartGame()
     {
-        SceneManager.LoadScene(1, LoadSceneMode.Single); //scene 1 starting scene
+        SceneManager.LoadScene(1); //scene 1 starting scene
         scoreTracker.ResetScore();
     }
 
