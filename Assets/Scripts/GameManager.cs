@@ -31,13 +31,6 @@ public class GameManager : MonoBehaviour
         //SceneManager.LoadScene(1); //loading scene 1 by index
     }
 
-
-    public void RestartGame()
-    {
-        SceneManager.LoadScene(1); //scene 1 starting scene
-        scoreTracker.ResetScore();
-    }
-
     
 
     public void OnNextClick()

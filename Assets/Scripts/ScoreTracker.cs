@@ -4,8 +4,12 @@ public class ScoreTracker : MonoBehaviour
 {
     public static int patientIndex = 0;
 
-    public static bool[] userResponse = new bool[3] {false, false, false};
+    public static bool[3] userResponse;
 
+    void Start()
+    {
+        ResetScore();
+    }
 
     public static void StrokeCalled()
     {
@@ -20,7 +24,10 @@ public class ScoreTracker : MonoBehaviour
     public static void ResetScore()
     {
         patientIndex = 0;
-        userResponse = new bool[3] { false, false, false };
+        for (int i =0; i < userResponse.Length; i++)
+        {
+            userResponse[i] = false;
+        }
     }
 
 }

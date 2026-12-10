@@ -10,7 +10,7 @@ public class ManageMainUIButtons : MonoBehaviour
     public void StartGame()//when Start button pressed
     {
         gameStarted = false;
-        ManageActivePatient.patientIndex = 1;
+        ScoreTracker.patientIndex = 1;
         StartCoroutine(StartSequence());
     }
 
@@ -28,7 +28,7 @@ public class ManageMainUIButtons : MonoBehaviour
     public void StrokeAlert()
     {
         SceneManager.LoadScene(3); //scene 3 stroke
-        scoreTracker.StrokeCalled();
+        ScoreTracker.StrokeCalled();
     }
 
     public void GoHome() 
