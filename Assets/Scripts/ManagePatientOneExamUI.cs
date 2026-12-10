@@ -148,6 +148,7 @@ public class ManagePatientOneExamUI : MonoBehaviour
         patientAnimator.SetBool("WalkActive", false);
         patientAnimator.SetBool("SittingExam", false);
         patientAnimator.SetBool("FaceExam", false);
+        cameraAnimator.SetBool("FacialExam", false);
         yield return new WaitForSeconds(delay);
         examPanel[0].SetActive(true);///
         examPanel[1].SetActive(false);
