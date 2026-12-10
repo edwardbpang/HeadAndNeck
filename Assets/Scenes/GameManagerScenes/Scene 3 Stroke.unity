@@ -2422,6 +2422,17 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1482968459}
   m_Mesh: {fileID: 2678140329491994277, guid: d07b776470132ae42aaa5db8829ddccd, type: 3}
+--- !u!114 &1580310998 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2961986293218436076, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+  m_PrefabInstance: {fileID: 816342704}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e4f20715ab4035643af7ccac678fafb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ManageActivePatient
 --- !u!1 &1595758506
 GameObject:
   m_ObjectHideFlags: 0
@@ -8968,7 +8979,6 @@ GameObject:
   - component: {fileID: 1725561902627129550}
   - component: {fileID: 6418423838213881592}
   - component: {fileID: 3968958502672368555}
-  - component: {fileID: 6418423838213881593}
   m_Layer: 5
   m_Name: BtUICanvas
   m_TagString: Untagged
@@ -9453,8 +9463,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 6418423838213881593}
-        m_TargetAssemblyTypeName: PLEASE, Assembly-CSharp
+      - m_Target: {fileID: 1580310998}
+        m_TargetAssemblyTypeName: ManageActivePatient, Assembly-CSharp
         m_MethodName: OnNextPatient
         m_Mode: 1
         m_Arguments:
@@ -10034,18 +10044,6 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
---- !u!114 &6418423838213881593
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5605492509227279971}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34d19e5d0bdfcd545b1285c6015b6be8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PLEASE
 --- !u!4 &6443906062898035963
 Transform:
   m_ObjectHideFlags: 0

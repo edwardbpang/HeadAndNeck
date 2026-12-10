@@ -38,14 +38,14 @@ public class ManageStrokeScene : MonoBehaviour
     }
     private IEnumerator PatientAppearance()
     {
-        Debug.Log(ScoreTracker.patientIndex);
+        Debug.Log(ManageActivePatient.patientIndex);
         yield return null;
         
         patientAsset = GameObject.FindGameObjectsWithTag("Patient");
         foreach (GameObject patient in patientAsset)
         {
-            patient.GetComponent<SkinnedMeshRenderer>().sharedMaterial = ptAppearance[ScoreTracker.patientIndex - 1];
-            Debug.Log("ptAppearance: " + ptAppearance[ScoreTracker.patientIndex - 1]);
+            patient.GetComponent<SkinnedMeshRenderer>().sharedMaterial = ptAppearance[ManageActivePatient.patientIndex - 1];
+            Debug.Log("ptAppearance: " + ptAppearance[ManageActivePatient.patientIndex - 1]);
         }
 
         yield return StartCoroutine(BedDownHallway(2f));

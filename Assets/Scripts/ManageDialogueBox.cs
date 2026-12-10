@@ -1,20 +1,16 @@
-using System.Reflection;
 using UnityEngine;
 
 public class ManageDialogueBox: MonoBehaviour
 
 //most all is connected in ManagePatientRoomScene, this is very small supplements.
 {
-    [SerializeField] private GameObject patient;
-    public void ConnectEnterRoom(string animation)
+    public void ConnectEnterRoom()
     {
         GameObject mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
         mainCamera.GetComponent<ManagePatientRoomScene>().EnterRoom();
 
         //GameObject mainUIPanel = GameObject.FindGameObjectWithTag("MainUI");
         //mainUIPanel.SetActive(true);
-
-        patient.GetComponent<Animator>().SetTrigger(animation);
     }
     
 }
