@@ -42,7 +42,7 @@ public class ManageMainUIButtons : MonoBehaviour
         Application.Quit();
     }
 
-    public void OnNextPatient()
+    public void OnNextPatient()//Can also be used for Go to Feedback Bt
     {
         if (ScoreTracker.patientIndex == 3) //patient count
         {

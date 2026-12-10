@@ -8,7 +8,6 @@ public class ManageStrokeScene : MonoBehaviour
     public Material[] ptAppearance = new Material[3];
     //private Material ptMaterial;
     [SerializeField] GameObject[] patientAsset;
-    Coroutine bedDownHallway;
     [SerializeField] private GameObject patientBed;
     [SerializeField] private GameObject nextPatientBt;
 
