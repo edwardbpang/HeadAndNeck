@@ -3,8 +3,9 @@ using System.Collections;
 
 public class CurtainManager : MonoBehaviour
 {
-    public static GameObject curtainSetup;
-    public static Animator curtainAnimator;
+    public GameObject curtainSetup;
+    public Animator curtainAnimator;
+    public static bool curtainsOpen = false;
 
     void Start()
     {
@@ -12,7 +13,6 @@ public class CurtainManager : MonoBehaviour
         Debug.Log(curtainSetup.name);
     }
 
-    // Update is called once per frame
     public static void FindCurtains()
     {
         if (curtainSetup == null || curtainAnimator == null)
@@ -22,16 +22,29 @@ public class CurtainManager : MonoBehaviour
         }
     }
 
-    /*public void StartGame()//when Start button pressed
+    public static void OpenCurtains()
     {
-        gameStarted = false;
-        ScoreTracker.patientIndex = 1;
-        StartCoroutine(StartSequence());
+        FindCurtains();
+        curtainsOpen = false; //signifies not open yet
+        curtainAnimator.Play("CurtainOpen");
     }
 
-    public IEnumerator StartSequence()
+    public static void CloseCurtains()
     {
-        yield return new WaitUntil(() => gameStarted == true);
-        SceneManager.LoadScene(2);
-    }*/
+        FindCurtains();
+        curtainsOpen = true; //signifies not closed yet
+        curtainAnimator.Play("CurtainClose");
+    }
+
+    public void OnCurtainOpen()
+    {
+        curtainsOpen = true;
+    }
+
+    public void OnCurtainClose()
+    {
+        curtainsOpen = false;
+    }
+
+
 }

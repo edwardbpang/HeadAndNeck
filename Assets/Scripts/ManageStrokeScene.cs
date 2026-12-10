@@ -9,7 +9,7 @@ public class ManageStrokeScene : MonoBehaviour
     //private Material ptMaterial;
     [SerializeField] GameObject[] patientAsset;
     [SerializeField] private GameObject patientBed;
-    [SerializeField] private GameObject nextPatientBt;
+    [SerializeField] private GameObject nextBt;
 
     void OnEnable()
     {
@@ -28,18 +28,23 @@ public class ManageStrokeScene : MonoBehaviour
         {
             return;
         }
+
+        if (ScoreTracker.patientIndex == 3)
+        {
+            nextBt.GetComponent<Image>().sprite = nextBtSprite[1];
+        }
         else
         {
-            nextPatientBt.SetActive(false);
-            StartCoroutine(PatientAppearance());
+            nextBt.GetComponent<Image>().sprite = nextBtSprite[0];
         }
-        
+        nextBt.SetActive(false);
+        yield return null;
+
+        StartCoroutine(PatientAppearance());
     }
+
     private IEnumerator PatientAppearance()
     {
-        Debug.Log(ScoreTracker.patientIndex);
-        yield return null;
-        
         patientAsset = GameObject.FindGameObjectsWithTag("Patient");
         foreach (GameObject patient in patientAsset)
         {

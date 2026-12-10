@@ -6,13 +6,9 @@ using TMPro;
 public class ManageGoHomeScene : MonoBehaviour
 {
     [SerializeField] GameObject[] patientAsset;
-    public GameObject patient;
-    [SerializeField] private GameObject nextPatientBt;
-    [SerializeField] private GameObject goToFeedbackBt;
     [SerializeField] private GameObject slidingDoors;
-    [SerializeField] private GameObject curtainSetup;
-    private Animator cameraAnimator;
-    public Animator curtainAnimator;
+    [SerializeField] private GameObject nextBt;
+    private Animator cameraAnimator; //script assigned to Camera
 
     void OnEnable()
     {
@@ -31,43 +27,40 @@ public class ManageGoHomeScene : MonoBehaviour
         {
             return;
         }
-        nextPatientBt.SetActive(false);
-        /*if (ManageActivePatient.patientIndex == 3)
-        {
-            //nextPatientBt.GetComponentInChildren<TextMeshProUGUI>().text = "Go to Feedback";
-            //NEED ANOTHER UI SPRITE INSTEAD
-            nextPatientBt.SetActive(false);
-            goToFeedbackBt.SetActive(true);
 
-        }*/
-
-        if (curtainSetup == null)
+        if (ScoreTracker.patientIndex == 3)
         {
-            curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
+            nextBt.GetComponent<Image>().sprite = nextBtSprite[1];
         }
-        curtainAnimator = curtainSetup.GetComponent<Animator>();
-        cameraAnimator = GetComponent<Animator>(); //script assigned to Camera
+        else
+        {
+            nextBt.GetComponent<Image>().sprite = nextBtSprite[0];
+        }
+        nextBt.SetActive(false);
 
-        foreach (GameObject patient in patientAsset)
+        cameraAnimator = GetComponent<Animator>(); //specific scene mgmt script on Camera
+
+        foreach (GameObject patient in patientAsset)//disable all patients
         {
             patient.SetActive(false);
         }
-        StartCoroutine(PatientAppearance());
+
+        StartCoroutine(GoHomeSequence(patientAsset[ScoreTracker.patientIndex - 1]));
     }
     
-    private IEnumerator PatientAppearance()
+    private IEnumerator GoHomeSequence(GameObject patient)
     {
-        Debug.Log(ScoreTracker.patientIndex);
-        if (patient == null)
-        {
-            patient = patientAsset[ScoreTracker.patientIndex - 1];
-            patient.SetActive(true);
-        }
-        curtainAnimator.SetBool("PatientActive", true); //open curtain
-        yield return StartCoroutine(GoHomeCoroutine());
+        CurtainManager.CloseCurtains();
+        yield return new WaitUntil(() => CurtainManager.curtainsOpen == false);//curtain fully closed
+
+        patient.SetActive(true);
+        yield return null; //wait a frame
+
+
     }
 
-    private IEnumerator GoHomeCoroutine()
+    
+    private IEnumerator PatientExitDoors()
     {
         Debug.Log("Coroutine active");
         yield return new WaitForSeconds(0.5f);

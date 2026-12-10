@@ -6,7 +6,6 @@ using System.Reflection;
 
 public class ManagePatientRoomScene : MonoBehaviour
 {
-    private Animator curtainAnimator;
     private Animator cameraAnimator;
     public GameObject dialoguePanel;
     public GameObject physicalExamPanel;
@@ -30,21 +29,17 @@ public class ManagePatientRoomScene : MonoBehaviour
             return;
         }
 
-        if (curtainAnimator == null)
-        {
-            GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
-            curtainAnimator = curtainSetup.GetComponent<Animator>();
-        }
         if (cameraAnimator == null)
         {
             cameraAnimator = GetComponent<Animator>();//script is component of camera
         }
+        
+        CurtainManager.CloseCurtains(); //close curtain
         StartCoroutine(LoadNextPatient());
     }
 
     IEnumerator LoadNextPatient()
     {
-        curtainAnimator.SetBool("PatientActive", false); //close curtain
         yield return new WaitForSeconds(2f);
         if (ScoreTracker.patientIndex!=0)
         {
@@ -133,6 +128,12 @@ public class ManagePatientRoomScene : MonoBehaviour
         StartCoroutine(ShowExamBts(2f));
         dialoguePanel.SetActive(true);
         mainUIPanel.SetActive(true);
+    }
+
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
 }
