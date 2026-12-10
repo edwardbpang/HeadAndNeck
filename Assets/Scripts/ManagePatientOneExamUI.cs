@@ -1,8 +1,156 @@
 using UnityEngine;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+using TMPro;
+using System.Numerics;
 
 public class ManagePatientOneExamUI : MonoBehaviour
 {
+    [SerializeField] private Animator rigAnimator;
+    [SerializeField] private Animator facialAnimator;
+    [SerializeField] private GameObject[] examPanel; //0 is main exam panel, 1 is physical exam panel, 2 is facial exam panel
+
+    [SerializeField] private GameObject[] extremityPanel; //0 is arm, 1 is leg
+    private int extremityIndex = 0;
+    //private int examPanelIndex = 0;
+    private GameObject mainCamera;
+    private Animator cameraAnimator;
+
+    void OnEnable()
+    {
+        mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+        cameraAnimator = mainCamera.GetComponent<Animator>();
+    }
+
+
+    public void GaitExam()
+    {
+        examPanel[0].SetActive(false);
+        StartCoroutine(GaitActive());
+        StartCoroutine(BackToMainExam(2f));
+    }
+
+
+    IEnumerator GaitActive()
+    {
+        rigAnimator.SetBool("GaitExam", true);
+        yield return new WaitForSeconds(2f);
+        rigAnimator.SetBool("WalkActive", true);
+        yield return new WaitForSeconds(6f);
+    }
+
+    public void PhysicalExam(float delay)
+    {
+        examPanel[0].SetActive(false);
+        examPanel[2].SetActive(false);
+        foreach (GameObject panel in extremityPanel)
+        {
+            panel.SetActive(false);
+        }
+        StartCoroutine(SittingExam(delay));
+    }
+
+    IEnumerator SittingExam(float delay)
+    {
+        rigAnimator.SetBool("SittingExam", true);
+        rigAnimator.SetBool("ArmExam", false);
+        rigAnimator.SetBool("LegExam", false);
+        yield return new WaitForSeconds(delay);
+        examPanel[1].SetActive(true);///
+    }
+
+    public void FacialExam()
+    {
+        examPanel[0].SetActive(false);
+        examPanel[1].SetActive(false);
+        StartCoroutine(ExamineFace());
+    }
+
+    IEnumerator ExamineFace()
+    {
+        cameraAnimator.SetBool("FacialExam", true);
+        yield return new WaitForSeconds(2);
+        examPanel[2].SetActive(true);
+    }
+
+    public void RaiseFurrowBrows()
+    {
+        StartCoroutine(FaceExamTrigger("BrowsActive"));
+    }
+
+    public void PuffCheeks()
+    {
+        StartCoroutine(FaceExamTrigger("PuffCheeks"));
+    }
+
+    public void ShowSmile()
+    {
+        StartCoroutine(FaceExamTrigger("SmileActive"));
+    }
+
+    public void BacktoMain()
+    {
+        StartCoroutine(BackToMainExam(2f));
+    }
+
+    IEnumerator FaceExamTrigger(string trigger)
+    {
+        examPanel[2].SetActive(false);
+        facialAnimator.SetTrigger(trigger);
+        yield return new WaitForSeconds(3f);
+        examPanel[2].SetActive(true);
+    }
+
+    public void ExtremityExam(int index)
+    {
+        extremityIndex = index;
+        StartCoroutine(ArmLegExam());
+    }
+
+    public void ExtremityTrigger(string trigger)
+    {
+        StartCoroutine(ArmLegTrigger(trigger));
+    }
+
+    IEnumerator ArmLegExam()
+    {
+        if (extremityIndex == 0)
+        {
+            rigAnimator.SetBool("ArmExam", true);
+            rigAnimator.SetBool("LegExam", false);
+        }
+        if (extremityIndex == 1)
+        {
+            rigAnimator.SetBool("ArmExam", false);
+            rigAnimator.SetBool("LegExam", true);
+        }
+        examPanel[2].SetActive(false);
+        yield return new WaitForSeconds(3f);
+        extremityPanel[extremityIndex].SetActive(true);
+    }
+
+
+    IEnumerator ArmLegTrigger(string trigger)
+    {
+        extremityPanel[extremityIndex].SetActive(false);
+        rigAnimator.SetTrigger(trigger);
+        yield return new WaitForSeconds(2f);
+        extremityPanel[extremityIndex].SetActive(true);
+    }
     
 
-    
+    IEnumerator BackToMainExam(float delay)
+    {
+        rigAnimator.SetBool("GaitExam", false);
+        rigAnimator.SetBool("WalkActive", false);
+        rigAnimator.SetBool("SittingExam", false);
+        yield return new WaitForSeconds(delay);
+        examPanel[0].SetActive(true);///
+        examPanel[1].SetActive(false);
+        examPanel[2].SetActive(false);
+    }
+
+
 }
