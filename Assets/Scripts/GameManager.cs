@@ -6,9 +6,7 @@ using System.Collections;
 public class GameManager : MonoBehaviour
 {
     public static GameManager instance = null;
-    public int nextSceneIndex = 1; //increases scene index to go to the next scene
     private int sceneCount;
-    private ScoreTracker scoreTracker;
     
     void Awake()
     {
