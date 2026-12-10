@@ -183,37 +183,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4220110158329295821, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.012
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220110158329295821, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.012
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220110158329295821, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.012
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220110158329295821, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4829827828360960231, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_Controller
-      value: 
-      objectReference: {fileID: 9100000, guid: f66dd409072df8549b452bc637ab2bb6, type: 2}
     - target: {fileID: 5142071563339813101, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: m_Name
       value: PatientThree
-      objectReference: {fileID: 0}
-    - target: {fileID: 6073986895129309663, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6258415272979658859, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_Enabled
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7350367531288734484, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: fNBt
@@ -227,22 +199,6 @@ PrefabInstance:
       propertyPath: gaitBt
       value: 
       objectReference: {fileID: 6562757463601023357}
-    - target: {fileID: 7351876261343389487, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7351876261343389487, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7351876261343389487, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7351876261343389487, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-      propertyPath: m_ConstrainProportionsScale
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
