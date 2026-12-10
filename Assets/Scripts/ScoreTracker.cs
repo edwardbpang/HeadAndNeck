@@ -2,20 +2,23 @@ using UnityEngine;
 
 public class ScoreTracker : MonoBehaviour
 {
-    //public List<Patient> patients = new List<Patient>();
-    
+    public static bool[] userResponse = new bool[3] {false, false, false};
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+
+    public void StrokeCalled()
     {
-        
+        userResponse[ManageActivePatient.patientIndex - 1] = true;
     }
 
-    // Update is called once per frame
-    void Update()
+    public void StrokeNotCalled()
     {
-        
+        userResponse[ManageActivePatient.patientIndex - 1] = false;
     }
 
+    public void ResetScore()
+    {
+        ManageActivePatient.patientIndex = 0;
+        userResponse = new bool[3] { false, false, false };
+    }
 
 }

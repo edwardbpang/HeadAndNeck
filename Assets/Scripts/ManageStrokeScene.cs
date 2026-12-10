@@ -1,29 +1,69 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
+using System.Collections;
 
 public class ManageStrokeScene : MonoBehaviour
 {
     public Material[] ptAppearance = new Material[3];
-    private Material ptMaterial;
-    [SerializeField] private GameObject gameManager;
-    private ManageGameManager manageGameManager;
-
-    void Start()
-    {
-        ptMaterial = GetComponent<MeshRenderer>().material;
-        manageGameManager = gameManager.GetComponent<ManageGameManager>();
-    }
+    //private Material ptMaterial;
+    [SerializeField] GameObject[] patientAsset;
+    Coroutine bedDownHallway;
+    [SerializeField] private GameObject patientBed;
+    [SerializeField] private GameObject nextPatientBt;
 
     void OnEnable()
     {
-        Debug.Log("OnEnable called");
         SceneManager.sceneLoaded += OnSceneLoaded;
     }
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+    
     
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Debug.Log("OnSceneLoaded: " + scene.name);
-        Debug.Log(mode);
-        ptMaterial = ptAppearance[manageGameManager.patientIndex];
+        if (scene.buildIndex != 3)
+        {
+            return;
+        }
+        else
+        {
+            nextPatientBt.SetActive(false);
+            StartCoroutine(PatientAppearance());
+        }
+        
     }
+    private IEnumerator PatientAppearance()
+    {
+        Debug.Log(ManageActivePatient.patientIndex);
+        yield return null;
+        
+        patientAsset = GameObject.FindGameObjectsWithTag("Patient");
+        foreach (GameObject patient in patientAsset)
+        {
+            patient.GetComponent<SkinnedMeshRenderer>().sharedMaterial = ptAppearance[ManageActivePatient.patientIndex - 1];
+            Debug.Log("ptAppearance: " + ptAppearance[ManageActivePatient.patientIndex - 1]);
+        }
+
+        yield return StartCoroutine(BedDownHallway(2f));
+    }
+    private IEnumerator BedDownHallway(float delay)
+    {
+        Animator strokeAnimator = patientBed.GetComponent<Animator>();
+        Animator cameraAnimator = GetComponent<Animator>();
+        strokeAnimator.SetTrigger("StrokeTrigger");
+        yield return new WaitForSeconds(delay);
+        cameraAnimator.SetTrigger("MoveCamera");
+        nextPatientBt.SetActive(true);
+    }
+
 }
+
+        /*for (int i = 0; i < patientAsset.Length; i ++)
+        {
+            patientAsset[i].GetComponent<SkinnedMeshRenderer>().sharedMaterial = ptAppearance[ManageActivePatient.patientIndex - 1];
+            Debug.Log("ptAppearance: " + ptAppearance[ManageActivePatient.patientIndex - 1]);
+        }*/
