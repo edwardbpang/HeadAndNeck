@@ -109,6 +109,7 @@ public class ManagePatientRoomScene : MonoBehaviour
         }
         yield return new WaitForSeconds(delay);
         physicalExamPanel.SetActive(true);
+        mainUIPanel.SetActive(true);
     }
 
     public void FurtherTests()
@@ -120,6 +121,7 @@ public class ManagePatientRoomScene : MonoBehaviour
     {
         physicalExamPanel.SetActive(false);
         mainUIPanel.SetActive(false);
+        dialoguePanel.SetActive(false);
         yield return new WaitForSeconds(0.5f);
         cameraAnimator.SetBool("ImagingActive", true);
         yield return new WaitForSeconds(1.5f);
@@ -129,6 +131,8 @@ public class ManagePatientRoomScene : MonoBehaviour
     public void BackToPhysicalExam()
     {
         StartCoroutine(ShowExamBts(2f));
+        dialoguePanel.SetActive(true);
+        mainUIPanel.SetActive(true);
     }
 
 }

@@ -34,7 +34,7 @@ public class GameManager : MonoBehaviour
     public void OnStartGame()
     {
         ManageActivePatient.patientIndex = 1;
-        SceneManager.LoadScene(2);
+        SceneManager.LoadScene(2, LoadSceneMode.Single);
         //StartCoroutine(StartSequence());
     }
 
@@ -46,20 +46,20 @@ public class GameManager : MonoBehaviour
 
     public void StrokeAlert()
     {
-        SceneManager.LoadScene(6); //scene 6 stroke
+        SceneManager.LoadScene(3, LoadSceneMode.Single); //scene 3 stroke
         scoreTracker.StrokeCalled();
     }
 
     public void GoHome() 
     {
-        SceneManager.LoadScene(5); //scene 5 go home
+        SceneManager.LoadScene(4, LoadSceneMode.Single); //scene 4 go home
         scoreTracker.StrokeNotCalled();
     }
 
 
     public void RestartGame()
     {
-        SceneManager.LoadScene(1); //scene 1 starting scene
+        SceneManager.LoadScene(1, LoadSceneMode.Single); //scene 1 starting scene
         scoreTracker.ResetScore();
     }
 
@@ -68,6 +68,15 @@ public class GameManager : MonoBehaviour
         Application.Quit();
     }
 
+    public void OnNextClick()
+    {
+        int currentScene = SceneManager.GetActiveScene().buildIndex;
+
+        if (currentScene < SceneManager.sceneCountInBuildSettings - 1)
+        {
+            SceneManager.LoadScene(currentScene + 1, LoadSceneMode.Single);
+        }
+    }
 
 
 }
