@@ -7,6 +7,7 @@ public class ManagePatientRoomScene : MonoBehaviour
 {
     private Animator curtainAnimator;
     private Animator cameraAnimator;
+    public GameObject dialoguePanel;
     public GameObject physicalExamPanel;
     public GameObject imagingPanel;
     public GameObject mainUIPanel;
@@ -35,14 +36,12 @@ public class ManagePatientRoomScene : MonoBehaviour
             cameraAnimator = GetComponent<Animator>();//script is component of camera
         }
         StartCoroutine(LoadNextPatient());
-        StartCoroutine(ShowExamBts(3f));//until end of LoadNextPatient
-
-        Debug.Log("CRend");
     }
 
     IEnumerator LoadNextPatient()
     {
         curtainAnimator.SetBool("PatientActive", false); //close curtain
+        yield return new WaitForSeconds(2f);
         if (ManageActivePatient.patientIndex!=0)
         {
             SceneManager.LoadScene(ManageActivePatient.patientIndex + 6, LoadSceneMode.Additive);
@@ -70,18 +69,24 @@ public class ManagePatientRoomScene : MonoBehaviour
         {
             physicalExamPanel.SetActive(false);
         }
-   
-        yield return new WaitForSeconds(1f);
-
-        curtainAnimator.SetBool("PatientActive", true); //open curtain
-        yield return new WaitForSeconds(0.5f);
-
-        cameraAnimator.enabled = true;//zoom into room
+        if (dialoguePanel == null)
+        {
+            dialoguePanel = GameObject.FindGameObjectWithTag("DialogueBox");
+        }
     }
 
-    IEnumerator HPISpeechUI()
+
+    public void EnterRoom()
     {
-        yield break;
+        StartCoroutine(CurtainThenZoom());
+        StartCoroutine(ShowExamBts(3f));//until end of LoadNextPatient
+    }
+
+    IEnumerator CurtainThenZoom()
+    {
+        curtainAnimator.SetBool("PatientActive", true); //open curtain
+        yield return new WaitForSeconds(0.5f);
+        cameraAnimator.enabled = true;//zoom into room
     }
     
 

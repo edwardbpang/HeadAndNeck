@@ -685,6 +685,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c2fba7cf31e3564191e3948ce64e669, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManagePatientRoomScene
+  dialoguePanel: {fileID: 0}
   physicalExamPanel: {fileID: 0}
   imagingPanel: {fileID: 0}
   mainUIPanel: {fileID: 0}

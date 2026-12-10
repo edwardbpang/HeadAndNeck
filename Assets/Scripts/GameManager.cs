@@ -34,7 +34,8 @@ public class GameManager : MonoBehaviour
     public void OnStartGame()
     {
         ManageActivePatient.patientIndex = 1;
-        StartCoroutine(StartSequence());
+        SceneManager.LoadScene(2);
+        //StartCoroutine(StartSequence());
     }
 
     public IEnumerator StartSequence()

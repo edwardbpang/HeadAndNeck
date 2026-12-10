@@ -10,6 +10,7 @@ TagManager:
   - ImagingUI
   - MainUI
   - MonitorScreen
+  - DialogueBox
   layers:
   - Default
   - TransparentFX
