@@ -2,23 +2,32 @@ using UnityEngine;
 
 public class ScoreTracker : MonoBehaviour
 {
-    public static bool[] userResponse = new bool[3] {false, false, false};
+    public static int patientIndex = 0;
 
+    public static bool[3] userResponse;
 
-    public void StrokeCalled()
+    void Start()
+    {
+        ResetScore();
+    }
+
+    public static void StrokeCalled()
     {
         userResponse[ManageActivePatient.patientIndex - 1] = true;
     }
 
-    public void StrokeNotCalled()
+    public static void StrokeNotCalled()
     {
         userResponse[ManageActivePatient.patientIndex - 1] = false;
     }
 
-    public void ResetScore()
+    public static void ResetScore()
     {
-        ManageActivePatient.patientIndex = 0;
-        userResponse = new bool[3] { false, false, false };
+        patientIndex = 0;
+        for (int i =0; i < userResponse.Length; i++)
+        {
+            userResponse[i] = false;
+        }
     }
 
 }
