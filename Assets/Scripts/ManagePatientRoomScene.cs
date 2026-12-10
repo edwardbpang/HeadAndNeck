@@ -23,7 +23,7 @@ public class ManagePatientRoomScene : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        Debug.Log(ManageActivePatient.patientIndex);
+        Debug.Log(ScoreTracker.patientIndex);
 
         if (scene.buildIndex != 2)
         {
@@ -46,9 +46,9 @@ public class ManagePatientRoomScene : MonoBehaviour
     {
         curtainAnimator.SetBool("PatientActive", false); //close curtain
         yield return new WaitForSeconds(2f);
-        if (ManageActivePatient.patientIndex!=0)
+        if (ScoreTracker.patientIndex!=0)
         {
-            SceneManager.LoadScene(ManageActivePatient.patientIndex + 6, LoadSceneMode.Additive);
+            SceneManager.LoadScene(ScoreTracker.patientIndex + 6, LoadSceneMode.Additive);
         }
         yield return null;
         //wait a frame for scene to load, then populate UI panels

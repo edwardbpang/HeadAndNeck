@@ -22,7 +22,7 @@ public class ManageMainUIButtons : MonoBehaviour
 
     public void TitleSequence()
     {
-        gameStarted == true;
+        gameStarted = true;
     }
     
     public void StrokeAlert()

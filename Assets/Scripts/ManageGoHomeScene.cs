@@ -61,10 +61,10 @@ public class ManageGoHomeScene : MonoBehaviour
     
     private IEnumerator PatientAppearance()
     {
-        Debug.Log(ManageActivePatient.patientIndex);
+        Debug.Log(ScoreTracker.patientIndex);
         if (patient == null)
         {
-            patient = patientAsset[ManageActivePatient.patientIndex - 1];
+            patient = patientAsset[ScoreTracker.patientIndex - 1];
             patient.SetActive(true);
         }
         curtainAnimator.SetBool("PatientActive", true); //open curtain
