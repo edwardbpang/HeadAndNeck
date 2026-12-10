@@ -60,15 +60,8 @@ public class ManagePatientRoomScene : MonoBehaviour
         {
             mainUIPanel = GameObject.FindGameObjectWithTag("MainUI");
         }
-
-        if (imagingPanel != null && imagingPanel.activeSelf)
-        {
-            imagingPanel.SetActive(false);
-        }
-        if (physicalExamPanel != null && physicalExamPanel.activeSelf)
-        {
-            physicalExamPanel.SetActive(false);
-        }
+        imagingPanel.SetActive(false);
+        physicalExamPanel.SetActive(false);
         if (dialoguePanel == null)
         {
             dialoguePanel = GameObject.FindGameObjectWithTag("DialogueBox");

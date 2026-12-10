@@ -478,10 +478,10 @@ AnimatorStateMachine:
     m_Position: {x: 220, y: 140, z: 0}
   - serializedVersion: 1
     m_State: {fileID: -4948612310412671074}
-    m_Position: {x: 610, y: 430, z: 0}
+    m_Position: {x: 530, y: 400, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 5114250820733055544}
-    m_Position: {x: 720, y: 370, z: 0}
+    m_Position: {x: 710, y: 310, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions: []
   m_EntryTransitions: []

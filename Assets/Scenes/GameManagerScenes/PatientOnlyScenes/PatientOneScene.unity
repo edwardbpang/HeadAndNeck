@@ -9020,7 +9020,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2100072021232013817, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_ApplyRootMotion
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2193984326821272426, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_IsActive

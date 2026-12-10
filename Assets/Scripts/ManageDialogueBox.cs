@@ -8,8 +8,9 @@ public class ManageDialogueBox: MonoBehaviour
     {
         GameObject mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
         mainCamera.GetComponent<ManagePatientRoomScene>().EnterRoom();
+
+        //GameObject mainUIPanel = GameObject.FindGameObjectWithTag("MainUI");
+        //mainUIPanel.SetActive(true);
     }
-
-
     
 }
