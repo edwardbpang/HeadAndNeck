@@ -5,6 +5,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using TMPro;
 using System.Numerics;
+using System.Dynamic;
 
 public class ManagePatientOneExamUI : MonoBehaviour
 {
@@ -24,20 +25,22 @@ public class ManagePatientOneExamUI : MonoBehaviour
     }
 
 
-    public void GaitExam()
+    public void GaitExam(float delay)
     {
         examPanel[0].SetActive(false);
         StartCoroutine(GaitActive());
-        StartCoroutine(BackToMainExam(2f));
+        //StartCoroutine(BackToMainExam(delay)); enabling this prevents gait animation from proceeding
+        Invoke("BackToMainExamInvocation", 12.0f);
     }
 
 
     IEnumerator GaitActive()
     {
         patientAnimator.SetBool("GaitExam", true);
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(1f);
         patientAnimator.SetBool("WalkActive", true);
-        yield return new WaitForSeconds(6f);
+        
+        //yield return new WaitForSeconds(6f);
     }
 
     public void PhysicalExam(float delay)
@@ -150,6 +153,20 @@ public class ManagePatientOneExamUI : MonoBehaviour
         patientAnimator.SetBool("FaceExam", false);
         cameraAnimator.SetBool("FacialExam", false);
         yield return new WaitForSeconds(delay);
+       
+        examPanel[0].SetActive(true);///
+        examPanel[1].SetActive(false);
+        examPanel[2].SetActive(false);
+    }
+
+    public void BackToMainExamInvocation()
+    {
+        patientAnimator.SetBool("GaitExam", false);
+        patientAnimator.SetBool("WalkActive", false);
+        patientAnimator.SetBool("SittingExam", false);
+        patientAnimator.SetBool("FaceExam", false);
+        cameraAnimator.SetBool("FacialExam", false);
+       
         examPanel[0].SetActive(true);///
         examPanel[1].SetActive(false);
         examPanel[2].SetActive(false);
