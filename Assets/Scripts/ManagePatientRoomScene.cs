@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+using System.Reflection;
 
 public class ManagePatientRoomScene : MonoBehaviour
 {
@@ -11,6 +12,9 @@ public class ManagePatientRoomScene : MonoBehaviour
     public GameObject physicalExamPanel;
     public GameObject imagingPanel;
     public GameObject mainUIPanel;
+
+    [SerializeField] private Animator patientAnimator;
+    [SerializeField] private GameObject patient;
 
     void OnEnable()
     {
@@ -66,6 +70,12 @@ public class ManagePatientRoomScene : MonoBehaviour
         {
             dialoguePanel = GameObject.FindGameObjectWithTag("DialogueBox");
         }
+
+        patient = GameObject.FindGameObjectWithTag("Patient");
+
+        patientAnimator = patient.GetComponent<Animator>();
+
+        patientAnimator.enabled = true;
     }
 
 
