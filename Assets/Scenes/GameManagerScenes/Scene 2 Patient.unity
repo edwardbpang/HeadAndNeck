@@ -127,7 +127,15 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 172448032710745158, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1542231893835269898, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2652401095333462627, guid: 554ccb58ad1f7be40b2531284a259b5a, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -428,6 +436,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1217266744202182806, guid: c5c73d9c10dbe4953b0264da5b7bc9e5, type: 3}
+      propertyPath: m_text
+      value: Welcome to the A&E, Doc. For some reason or another today, the lobby
+        is filled with stroke-like patients out the wazoo! Please evaluate each individual's
+        case and determine if they can be safely <b><color="white">discharged</color></b>
+        home or if they will require <b><color="white">admission</color></b> for
+        further treatment
+      objectReference: {fileID: 0}
+    - target: {fileID: 1217266744202182806, guid: c5c73d9c10dbe4953b0264da5b7bc9e5, type: 3}
+      propertyPath: m_fontSize
+      value: 35.75
+      objectReference: {fileID: 0}
+    - target: {fileID: 2235401450075220128, guid: c5c73d9c10dbe4953b0264da5b7bc9e5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2523796897552829084, guid: c5c73d9c10dbe4953b0264da5b7bc9e5, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
@@ -540,6 +564,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 412447165581352156}
+    - target: {fileID: 8357137036262864258, guid: c5c73d9c10dbe4953b0264da5b7bc9e5, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8641271481690744246, guid: c5c73d9c10dbe4953b0264da5b7bc9e5, type: 3}
       propertyPath: m_Name
       value: BtUICanvas
