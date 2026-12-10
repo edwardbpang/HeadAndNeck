@@ -5,19 +5,24 @@ using System.Collections;
 
 public class ManageMainUIButtons : MonoBehaviour
 {
-    [SerializedField] private GameObject leftTitlePanel;
+    private bool gameStarted = false;
 
     public void StartGame()//when Start button pressed
     {
+        gameStarted = false;
         ManageActivePatient.patientIndex = 1;
         StartCoroutine(StartSequence());
     }
 
     public IEnumerator StartSequence()
     {
-        
-        yield return new WaitUntil(gameStarted == true);
+        yield return new WaitUntil(() => gameStarted == true);
         SceneManager.LoadScene(2);
+    }
+
+    public void TitleSequence()
+    {
+        gameStarted == true;
     }
     
     public void StrokeAlert()
