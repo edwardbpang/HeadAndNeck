@@ -127,7 +127,6 @@ public class ManagePatientOneExamUI : MonoBehaviour
             patientAnimator.SetBool("ArmExam", false);
             patientAnimator.SetBool("LegExam", true);
         }
-        examPanel[2].SetActive(false);
         patientAnimator.SetBool("FaceExam", false);
         yield return new WaitForSeconds(3f);
         extremityPanel[extremityIndex].SetActive(true);
