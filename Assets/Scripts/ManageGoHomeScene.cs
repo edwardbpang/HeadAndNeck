@@ -9,6 +9,8 @@ public class ManageGoHomeScene : MonoBehaviour
     [SerializeField] private GameObject slidingDoors;
     [SerializeField] private GameObject nextBt;
     private Animator cameraAnimator; //script assigned to Camera
+    private Vector3 toDoor = new Vector3(0f,0f,8f);
+    private Vector3 outDoor = new Vector3(0f,0f,8f);
 
     void OnEnable()
     {
@@ -39,6 +41,7 @@ public class ManageGoHomeScene : MonoBehaviour
         nextBt.SetActive(false);
 
         cameraAnimator = GetComponent<Animator>(); //specific scene mgmt script on Camera
+        cameraAnimator.enabled = false;
 
         foreach (GameObject patient in patientAsset)//disable all patients
         {
@@ -56,13 +59,29 @@ public class ManageGoHomeScene : MonoBehaviour
         patient.SetActive(true);
         yield return null; //wait a frame
 
+        CurtainManager.OpenCurtains();
+        yield return new WaitUntil(() => CurtainManager.curtainsOpen == true);//curtain fully open
 
+        cameraAnimator.enabled = true;//zoom into room
+        yield return new WaitForSeconds(2f);
+        cameraAnimator.SetBool("TurnCamera", true);
+
+        yield return patient.StartCoroutine(PatientTranslate(toDoor));
+
+        slidingDoorsAnimator = slidingDoors.GetComponent<Animator>();
+        slidingDoorsAnimator.SetTrigger("OpenSesame");
+        yield return new WaitUntil(() => slidingDoors.GetComponent<MiscAnimationEvents>().slidingDoorsOpen == true);
+        yield return patient.StartCoroutine(PatientTranslate(outDoor));
     }
 
     
-    private IEnumerator PatientExitDoors()
+    private IEnumerator PatientTranslate(Vector3 path)
     {
-        Debug.Log("Coroutine active");
+        transform.Translate(path);
+        yield return null;
+    }
+    
+       /* Debug.Log("Coroutine active");
         yield return new WaitForSeconds(0.5f);
         cameraAnimator.enabled = true;//zoom into room
         yield return new WaitForSeconds(2f);
@@ -74,8 +93,6 @@ public class ManageGoHomeScene : MonoBehaviour
         slidingDoorsAnimator.SetTrigger("SlidingDoors");//open doors for patient to leave
         yield return new WaitForSeconds(3f);
         slidingDoorsAnimator.SetTrigger("SlidingDoors");//close doors after patient leaves
-        nextPatientBt.SetActive(true);
-        
-    }
+        nextPatientBt.SetActive(true);*/
 
 }

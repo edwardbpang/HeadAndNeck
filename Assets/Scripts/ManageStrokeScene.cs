@@ -61,7 +61,7 @@ public class ManageStrokeScene : MonoBehaviour
         strokeAnimator.SetTrigger("StrokeTrigger");
         yield return new WaitForSeconds(delay);
         cameraAnimator.SetTrigger("MoveCamera");
-        nextPatientBt.SetActive(true);
+        nextBt.SetActive(true);
     }
 
 }

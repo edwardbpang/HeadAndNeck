@@ -881,7 +881,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5142071563339813101, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6718065409450491706, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2559,7 +2559,7 @@ Transform:
   - {fileID: 5631301762570502863}
   - {fileID: 4893633924139673931}
   m_Father: {fileID: 2629137213381134037}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -7.016709e-15, y: 180, z: 180}
 --- !u!33 &6072397780572020112
 MeshFilter:
   m_ObjectHideFlags: 0
