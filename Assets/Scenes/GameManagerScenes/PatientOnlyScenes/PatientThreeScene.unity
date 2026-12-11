@@ -3745,24 +3745,14 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'I HAVE COMPLAINTS AND I WISH TO VOICE THEM TO A MEDICAL PROFESSIONAL PLEEASE
+  m_text: 'Patient is a 68 year old male with history of hypertension, diabetes,
+    hyperlipidemia, DVT, and afib noncompliant with regular anticoagulation therapy,
+    who arrives ambulatory to the A&E at 1830 today with complaint of severe vertigo,
+    vomiting, and difficulty walking. His speech is also slurred and he additionally
+    complains of double vision. Patient lives alone and reports being unsure what
+    time his symptoms arose. He believes he was last known well prior to going to
+    sleep yesterday at 2300
 
-
-    SL;DKJF;ALKSDHF;LSKDAJF;LKASDJFL;SAKDJFS;DAKFJA
-
-    FASJDLKFJA;SLDKFJL;SAKFJ
-
-    ASJD;LFKJA;SLDKFJ;ASKLDF
-
-    ADSF;LASDKFJ;LSKADJF
-
-    ASDL;KFJA;SLKDJFL;SKA
-
-    ASDLFKJAS;LDKFJA;SLKDJF
-
-    ASDFLKASJDFLKSJADL;AS;;
-
-    ;ALSKDJF;LSADKF
 
 '
   m_isRightToLeft: 0

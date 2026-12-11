@@ -5,12 +5,13 @@ using UnityEngine.SceneManagement;
 
 public class ManagePatientRoomScene : MonoBehaviour
 {
-    private Animator curtainAnimator;
-    private Animator cameraAnimator;
-    public GameObject dialoguePanel;
-    public GameObject physicalExamPanel;
-    public GameObject imagingPanel;
-    public GameObject mainUIPanel;
+    private Animator cameraAnimator;//this script is component of camera
+
+    //***in different pt-specific scenes yet to be loaded, so need to load after game start or link via script//
+    public GameObject dialoguePanel;//***
+    public GameObject physicalExamPanel;//***
+    public GameObject imagingPanel;//***
+    public GameObject mainUIPanel;//***
 
     void OnEnable()
     {
@@ -26,21 +27,15 @@ public class ManagePatientRoomScene : MonoBehaviour
             return;
         }
 
-        if (curtainAnimator == null)
-        {
-            GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
-            curtainAnimator = curtainSetup.GetComponent<Animator>();
-        }
-        if (cameraAnimator == null)
-        {
-            cameraAnimator = GetComponent<Animator>();//script is component of camera
-        }
+        cameraAnimator = GetComponent<Animator>(); //specific scene mgmt script on Camera
+        cameraAnimator.enabled = false; //no zoom in yet
+        
+        CurtainManager.CloseCurtains(); //close curtain
         StartCoroutine(LoadNextPatient());
     }
 
     IEnumerator LoadNextPatient()
     {
-        curtainAnimator.SetBool("PatientActive", false); //close curtain
         yield return new WaitForSeconds(2f);
         if (ManageActivePatient.patientIndex!=0)
         {
@@ -78,7 +73,7 @@ public class ManagePatientRoomScene : MonoBehaviour
 
     IEnumerator CurtainThenZoom()
     {
-        curtainAnimator.SetBool("PatientActive", true); //open curtain
+        CurtainManager.curtainAnimator.SetBool("PatientActive", true); //open curtain
         yield return new WaitForSeconds(0.5f);
         cameraAnimator.enabled = true;//zoom into room
     }
@@ -113,6 +108,12 @@ public class ManagePatientRoomScene : MonoBehaviour
     public void BackToPhysicalExam()
     {
         StartCoroutine(ShowExamBts(2f));
+    }
+
+
+    void OnDisable()
+    {
+        SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
 }
