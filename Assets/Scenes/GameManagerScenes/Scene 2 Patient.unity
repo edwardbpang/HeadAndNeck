@@ -1354,7 +1354,7 @@ Transform:
   m_GameObject: {fileID: 7575381261357640938}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -131.2348, y: 30.7, z: -563.83}
+  m_LocalPosition: {x: -131.2348, y: 30.34, z: -569.58}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1535,6 +1535,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34d19e5d0bdfcd545b1285c6015b6be8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PLEASE
+  nextBt: {fileID: 0}
+  feedbackBt: {fileID: 0}
 --- !u!114 &9080879756117705704
 MonoBehaviour:
   m_ObjectHideFlags: 0

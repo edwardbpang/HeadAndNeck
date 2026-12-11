@@ -10,7 +10,7 @@ public class PlayerThreeAnimationController : MonoBehaviour
     private Camera mainCamera;
     private Animator cameraAnimator;
 
-    [Header("C. EX UI Elements")]
+    [Header("Base Exam Buttons")]
     [SerializeField] private GameObject gaitBt;
     [SerializeField] private GameObject fNBt;
     [SerializeField] private GameObject chknBt;
@@ -18,9 +18,14 @@ public class PlayerThreeAnimationController : MonoBehaviour
 
     [SerializeField] private float uIDelay;
 
-    [Header("FingerNose Buttons Cuz I'm Crazy")]
+    [Header("FingerNose Buttons")]
     [SerializeField] private GameObject rightFNBt;
     [SerializeField] private GameObject leftFNBt;
+
+    [Header("Face Exam Buttons")]
+    [SerializeField] private GameObject smileBt;
+    [SerializeField] private GameObject browBt;
+    [SerializeField] private GameObject cheekBt;
 
 
 
@@ -106,6 +111,7 @@ public class PlayerThreeAnimationController : MonoBehaviour
         fNBt.SetActive(false);
         chknBt.SetActive(false);
         faceBt.SetActive(false);
+        leftFNBt.SetActive(false);
 
         rightFNBt.SetActive(true);
 
@@ -114,8 +120,9 @@ public class PlayerThreeAnimationController : MonoBehaviour
 
     IEnumerator PtThreeRightCoordAnim(float delay)
     {
+        
         animator.Play("PatientThreeFingerToNoseLeftAnim1");
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(5f);
 
         leftFNBt.SetActive(true);
 
@@ -130,9 +137,30 @@ public class PlayerThreeAnimationController : MonoBehaviour
 
     IEnumerator PtThreeLeftCoordAnim(float delay)
     {
-        animator.Play("PatientThreeFingerToNoseRightAnim1");
+        animator.Play("PatientThreeFingerToNoseRightAnim");
         yield return new WaitForSeconds(2f);
 
+        StartCoroutine(PtThreeIdleReturn(delay));
+    }
+
+    public void FaceExam(float delay)
+    {
+        StartCoroutine(FaceExamState(delay));
+    }
+
+    IEnumerator FaceExamState(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        smileBt.SetActive(true);
+        cheekBt.SetActive(true);
+        browBt.SetActive(true);
+
+        yield return null;
+    }
+
+    public void PtThreeReturnState(float delay)
+    {
         StartCoroutine(PtThreeIdleReturn(delay));
     }
 
