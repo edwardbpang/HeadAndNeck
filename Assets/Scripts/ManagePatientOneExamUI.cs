@@ -9,7 +9,6 @@ using System.Dynamic;
 
 public class ManagePatientOneExamUI : MonoBehaviour
 {
-    [SerializeField] private GameObject emptyParent; //jay addition
     [SerializeField] private Animator patientAnimator;
     [SerializeField] private GameObject[] examPanel; //0 is main exam panel, 1 is physical exam panel, 2 is facial exam panel
 
@@ -46,7 +45,7 @@ public class ManagePatientOneExamUI : MonoBehaviour
         
         //yield return new WaitForSeconds(6f);
 
-        UnityEngine.Vector3 initialPosition = emptyParent.transform.position;
+        /*UnityEngine.Vector3 initialPosition = emptyParent.transform.position;
         UnityEngine.Vector3 targetPosition = new UnityEngine.Vector3 (2f, 0f, 0f);
         UnityEngine.Vector3 displacement = initialPosition + targetPosition;
 
@@ -55,15 +54,18 @@ public class ManagePatientOneExamUI : MonoBehaviour
         yield return new WaitForSeconds(5f);
 
         float timeElapsed = 0;
-        float lerpDuration = 3;
+        float lerpDuration = 2;
 
         while (timeElapsed < lerpDuration)
         {
             emptyParent.transform.position = UnityEngine.Vector3.Lerp(emptyParent.transform.position, displacement, timeElapsed / lerpDuration);
             timeElapsed += Time.deltaTime;
+
+            Debug.Log("move me move me move me");
             
             yield return null;
-        }
+        }*/
+
     }
 
     public void PhysicalExam(float delay)
@@ -173,7 +175,6 @@ public class ManagePatientOneExamUI : MonoBehaviour
         yield return new WaitForSeconds(delay);
         patientAnimator.SetBool("GaitExam", false);
         patientAnimator.SetBool("WalkActive", false);
-        Debug.Log("ALL BOOLS FALSE NOW");
         patientAnimator.SetBool("SittingExam", false);
         patientAnimator.SetBool("FaceExam", false);
         cameraAnimator.SetBool("FacialExam", false);
