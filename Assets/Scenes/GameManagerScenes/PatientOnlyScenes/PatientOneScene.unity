@@ -5507,6 +5507,38 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1359406809}
   m_CullTransparentMesh: 1
+--- !u!1 &1384596319
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1384596320}
+  m_Layer: 0
+  m_Name: PatientTransform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1384596320
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1384596319}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0.5, y: 0.5, z: 0.5, w: 0.5}
+  m_LocalPosition: {x: -131.09, y: 27.56, z: -559.555}
+  m_LocalScale: {x: 1.3788279, y: 4.3784924, z: 1.76378}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5188636154108006743}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1430836928
 GameObject:
   m_ObjectHideFlags: 0
@@ -9934,35 +9966,47 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1384596320}
     m_Modifications:
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.16900794
+      objectReference: {fileID: 0}
+    - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.41955343
+      objectReference: {fileID: 0}
+    - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.5366877
+      objectReference: {fileID: 0}
+    - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -131.09
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 27.56
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -559.555
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 1
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -10009,7 +10053,18 @@ MonoBehaviour:
   gaitBt: {fileID: 0}
   fNBt: {fileID: 0}
   chknBt: {fileID: 0}
+  faceBt: {fileID: 0}
   uIDelay: 0
+  rightFNBt: {fileID: 0}
+  leftFNBt: {fileID: 0}
+  smileBt: {fileID: 0}
+  browBt: {fileID: 0}
+  cheekBt: {fileID: 0}
+--- !u!4 &5188636154108006743 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
+  m_PrefabInstance: {fileID: 5188636154108006738}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &5343616997882257609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10160,6 +10215,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 724cf7d4ce98b426b88f6d9c4c2eed39, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManagePatientOneExamUI
+  emptyParent: {fileID: 1384596319}
   patientAnimator: {fileID: 5188636154108006739}
   examPanel:
   - {fileID: 1057086213}
@@ -10220,7 +10276,7 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
-          m_FloatArgument: 12
+          m_FloatArgument: 8
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -11653,5 +11709,5 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 7326693428624369921}
-  - {fileID: 5188636154108006738}
   - {fileID: 2116225161}
+  - {fileID: 1384596320}
