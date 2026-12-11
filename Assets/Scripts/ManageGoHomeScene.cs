@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using TMPro;
+using UnityEngine.UI;
 
 public class ManageGoHomeScene : MonoBehaviour
 {
@@ -9,6 +10,9 @@ public class ManageGoHomeScene : MonoBehaviour
     [SerializeField] private GameObject slidingDoors;
     [SerializeField] private GameObject nextBt;
     private Animator cameraAnimator; //script assigned to Camera
+
+    private Sprite[] nextBtSprite; //jay put this here to get the console to stop yelling at him
+    [SerializeField] private GameObject nextPatientBt;
 
     void OnEnable()
     {
@@ -60,7 +64,7 @@ public class ManageGoHomeScene : MonoBehaviour
     }
 
     
-    private IEnumerator PatientExitDoors()
+    private IEnumerator PatientExitDoors(GameObject patient)
     {
         Debug.Log("Coroutine active");
         yield return new WaitForSeconds(0.5f);

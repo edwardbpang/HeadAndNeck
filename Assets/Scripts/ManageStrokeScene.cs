@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEngine.UI;
 
 public class ManageStrokeScene : MonoBehaviour
 {
@@ -10,6 +11,9 @@ public class ManageStrokeScene : MonoBehaviour
     [SerializeField] GameObject[] patientAsset;
     [SerializeField] private GameObject patientBed;
     [SerializeField] private GameObject nextBt;
+
+    private Sprite[] nextBtSprite; //jay put this here to get the console to stop yelling at him
+    [SerializeField] private GameObject nextPatientBt; //jay put this here to get the console to stop yelling at hi
 
     void OnEnable()
     {
@@ -38,7 +42,7 @@ public class ManageStrokeScene : MonoBehaviour
             nextBt.GetComponent<Image>().sprite = nextBtSprite[0];
         }
         nextBt.SetActive(false);
-        yield return null;
+        //yield return null; //jay had to hide this because error
 
         StartCoroutine(PatientAppearance());
     }
