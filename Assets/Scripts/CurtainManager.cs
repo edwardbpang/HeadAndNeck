@@ -33,7 +33,7 @@ public class CurtainManager : MonoBehaviour
     {
         FindCurtains();
         curtainsOpen = true; //signifies not closed yet
-        curtainAnimator.Play("CurtainClose");
+        curtainAnimator.Play("ClosedCurtain");
     }
 
     public void OnCurtainOpen()

@@ -29,8 +29,8 @@ public class ManagePatientOneExamUI : MonoBehaviour
     {
         examPanel[0].SetActive(false);
         StartCoroutine(GaitActive());
-        //StartCoroutine(BackToMainExam(delay)); enabling this prevents gait animation from proceeding
-        Invoke("BackToMainExamInvocation", 12.0f);
+        StartCoroutine(BackToMainExam(delay)); //jay struggling here
+        //Invoke("BackToMainExamInvocation", 12.0f);
     }
 
 
@@ -147,19 +147,21 @@ public class ManagePatientOneExamUI : MonoBehaviour
 
     IEnumerator BackToMainExam(float delay)
     {
+        yield return new WaitForSeconds(delay);
         patientAnimator.SetBool("GaitExam", false);
         patientAnimator.SetBool("WalkActive", false);
+        Debug.Log("ALL BOOLS FALSE NOW");
         patientAnimator.SetBool("SittingExam", false);
         patientAnimator.SetBool("FaceExam", false);
         cameraAnimator.SetBool("FacialExam", false);
-        yield return new WaitForSeconds(delay);
+        //yield return new WaitForSeconds(delay);
        
         examPanel[0].SetActive(true);///
         examPanel[1].SetActive(false);
         examPanel[2].SetActive(false);
     }
 
-    public void BackToMainExamInvocation()
+    /*public void BackToMainExamInvocation()
     {
         patientAnimator.SetBool("GaitExam", false);
         patientAnimator.SetBool("WalkActive", false);
@@ -170,7 +172,7 @@ public class ManagePatientOneExamUI : MonoBehaviour
         examPanel[0].SetActive(true);///
         examPanel[1].SetActive(false);
         examPanel[2].SetActive(false);
-    }
+    }*/
 
 
 }

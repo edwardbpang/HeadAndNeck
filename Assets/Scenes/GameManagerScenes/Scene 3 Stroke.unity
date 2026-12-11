@@ -9454,8 +9454,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 6418423838213881593}
-        m_TargetAssemblyTypeName: PLEASE, Assembly-CSharp
-        m_MethodName: OnNextPatient
+        m_TargetAssemblyTypeName: ManageMainUIButtons, Assembly-CSharp
+        m_MethodName: OnClickNext
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11929,20 +11929,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7157d14a2d160f49bf9e4bdf6d6ff1b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManageStrokeScene
-  ptAppearance:
-  - {fileID: 2100000, guid: 86b229bd5dc90d640a5df9d92b24652b, type: 2}
-  - {fileID: 2100000, guid: 31df0b03068c9884c8d7fd391775bd17, type: 2}
-  - {fileID: 2100000, guid: 13aabac9a4b8edf45a53765f981a5824, type: 2}
-  patientAsset:
+  ptMaterials:
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  patientAssets: []
   patientBed: {fileID: 623631185}
-  nextPatientBt: {fileID: 1586419223785033238}
+  nextBts: []
 --- !u!4 &8146010776446738749
 Transform:
   m_ObjectHideFlags: 0
