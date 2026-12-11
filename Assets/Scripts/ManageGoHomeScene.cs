@@ -9,8 +9,6 @@ public class ManageGoHomeScene : MonoBehaviour
     [SerializeField] GameObject[] patientPrefabs;
     [SerializeField] GameObject patientTransformObj;
     [SerializeField] private GameObject slidingDoors;
-
-    [SerializeField] private GameObject[] nextBts; //0 = nextpt; 1 = feedback
     private ManageMainUIButtons manageMainUIButtons;
 
     private Animator cameraAnimator; //script assigned to Camera
@@ -21,6 +19,7 @@ public class ManageGoHomeScene : MonoBehaviour
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+        manageMainUIButtons = GetComponent<ManageMainUIButtons>();
     }
 
     void OnDisable()
@@ -45,13 +44,7 @@ public class ManageGoHomeScene : MonoBehaviour
             patient.SetActive(false);
         }
 
-        foreach (GameObject bt in nextBts)//disable nextBts
-        {
-            if (bt.activeSelf == true)
-            {
-                bt.SetActive(false);
-            }
-        }
+        manageMainUIButtons.HideNextBts();
         StartCoroutine(GoHomeSequence());
     }
     
@@ -87,7 +80,7 @@ public class ManageGoHomeScene : MonoBehaviour
 
         slidingDoorsAnimator.SetTrigger("CloseWalnut");
         yield return new WaitUntil(() => slidingDoors.GetComponent<AnimationEvents>().slidingDoorsOpen == 1);
-        manageMainUIButtons.ShowIndexedBt(nextBts);
+        manageMainUIButtons.ShowIndexedBt();
     }
 
   

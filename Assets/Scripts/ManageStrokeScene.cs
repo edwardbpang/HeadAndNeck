@@ -10,20 +10,19 @@ public class ManageStrokeScene : MonoBehaviour
     public Material[] ptMaterials = new Material[3];
     [SerializeField] GameObject[] patientAssets;
     [SerializeField] private GameObject patientBed;
-
     private ManageMainUIButtons manageMainUIButtons;
-    [SerializeField] private GameObject[] nextBts; //0 = nextpt; 1 = feedback
     private Animator cameraAnimator; //script assigned to Camera
 
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+        manageMainUIButtons = GetComponent<ManageMainUIButtons>();
     }
 
     void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        patientBed.GetComponent<AnimationEvents>().strokeAlerted = 1;
+        patientBed.GetComponent<AnimationEvents>().strokeAlerted = 0;
     }
     
     
@@ -37,11 +36,7 @@ public class ManageStrokeScene : MonoBehaviour
         cameraAnimator = GetComponent<Animator>(); //specific scene mgmt script on Camera
         cameraAnimator.enabled = true;
 
-        foreach (GameObject bt in nextBts)
-        {
-            bt.SetActive(false);
-        }
-
+        manageMainUIButtons.HideNextBts();
         StartCoroutine(StrokeSequence());
     }
 
@@ -52,9 +47,10 @@ public class ManageStrokeScene : MonoBehaviour
             asset.GetComponent<SkinnedMeshRenderer>().sharedMaterial = ptMaterials[ScoreTracker.patientIndex - 1];
         }
         patientBed.GetComponent<Animator>().SetTrigger("StrokeTrigger");
+        yield return new WaitUntil(() => patientBed.GetComponent<AnimationEvents>().strokeAlerted == 1);
         cameraAnimator.SetTrigger("MoveCamera");
-        yield return new WaitUntil(() => patientBed.GetComponent<AnimationEvents>().strokeAlerted == 0);
-        manageMainUIButtons.ShowIndexedBt(nextBts);
+        yield return new WaitUntil(() => patientBed.GetComponent<AnimationEvents>().strokeAlerted == 2);
+        manageMainUIButtons.ShowIndexedBt();
     }
 
 }

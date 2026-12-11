@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class ManageFeedbackScene : MonoBehaviour
 {
+    private ManageMainUIButtons manageMainUIButtons;
     private static bool[] answerKey = new bool[3] {true, true, true}; //true = stroke
     [SerializeField] private GameObject[] patientFeedbackPanel;
     [SerializeField] private GameObject[] patientFeedbackIcon;
@@ -17,6 +18,7 @@ public class ManageFeedbackScene : MonoBehaviour
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+        manageMainUIButtons = GetComponent<ManageMainUIButtons>();
     }
 
     void OnDisable()

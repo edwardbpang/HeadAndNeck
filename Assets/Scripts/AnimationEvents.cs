@@ -4,7 +4,7 @@ using UnityEngine.EventSystems;
 public class AnimationEvents : MonoBehaviour
 {
     public int slidingDoorsOpen = 1; //0 = true, 1 = false
-    public int strokeAlerted = 1;
+    public int strokeAlerted = 1; //0 no stroke; 1 bed start wheeling; 2 show button
     public int patientAtDoor = 1;
 
     public void SlidingDoorsOpened()
@@ -17,9 +17,13 @@ public class AnimationEvents : MonoBehaviour
         slidingDoorsOpen = 1;
     }
 
+    public void StrokeBedInMotion()
+    {
+        strokeAlerted = 1;
+    }
     public void StrokeAlerted()
     {
-        strokeAlerted = 0;
+        strokeAlerted = 2;
     }
 
     public void OnCurtainOpen()
