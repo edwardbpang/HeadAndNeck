@@ -17,6 +17,8 @@ public class ManagePatientRoomScene : MonoBehaviour
     [SerializeField] private Animator patientAnimator;
     [SerializeField] private GameObject patient;
 
+    private Animator curtainAnimator; // jay: put this in here because compiler error saying this needed to be invoked somehwere
+
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
