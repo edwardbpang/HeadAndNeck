@@ -89,8 +89,8 @@ public class ManagePatientRoomScene : MonoBehaviour
 
     IEnumerator CurtainThenZoom()
     {
-        CurtainManager.curtainAnimator.SetBool("PatientActive", true); //open curtain
-        yield return new WaitForSeconds(0.5f);
+        CurtainManager.OpenCurtains();
+        yield return new WaitUntil(() => CurtainManager.curtainsOpen == 1);//curtain fully open
         cameraAnimator.enabled = true;//zoom into room
     }
     
@@ -102,7 +102,7 @@ public class ManagePatientRoomScene : MonoBehaviour
         {
             imagingPanel.SetActive(false);
         }
-        yield return new WaitForSeconds(delay);
+        yield return new WaitForSeconds(delay);//add animation event
         physicalExamPanel.SetActive(true);
         mainUIPanel.SetActive(true);
     }

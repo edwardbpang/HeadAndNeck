@@ -63,21 +63,21 @@ public class ManageMainUIButtons : MonoBehaviour
             ScoreTracker.patientIndex ++;
         }
     }
-    public static void ShowIndexedBt(GameObject[] btArray)
+    public void ShowIndexedBt(GameObject[] btArray)
     {
         if (ScoreTracker.patientIndex == 3)
         {
             btArray[0].SetActive(false); // disable nextpt bt
             
             btArray[1].SetActive(true); //show feedback bt
-            btArray[1].GetComponent<Animator>().Play("FadeBtAnim");
+            btArray[1].GetComponent<Animator>().Play("FadeBtAnim", -1, 0f);
         }
         else
         {
             btArray[1].SetActive(false); // disable feedback bt
 
             btArray[0].SetActive(true); // show nextpt bt
-            btArray[0].GetComponent<Animator>().Play("FadeBtAnim");
+            btArray[0].GetComponent<Animator>().Play("FadeBtAnim", -1, 0f);
         }
 
     }

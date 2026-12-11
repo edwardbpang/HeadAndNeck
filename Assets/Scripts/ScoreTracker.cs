@@ -2,13 +2,14 @@ using UnityEngine;
 
 public class ScoreTracker : MonoBehaviour
 {
-    public static int patientIndex = 0;
+    public static int patientIndex = 3;
 
     public static bool[] userResponse = new bool[3];
 
     void Start()
     {
         ResetScore();
+        patientIndex = (int)Mathf.Clamp(patientIndex, 0, 3);
     }
 
     public static void StrokeCalled()

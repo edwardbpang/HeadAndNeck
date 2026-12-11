@@ -2,12 +2,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEngine.UI;
+using TMPro;
 
 public class ManageStrokeScene : MonoBehaviour
 {
     public Material[] ptMaterials = new Material[3];
     [SerializeField] GameObject[] patientAssets;
     [SerializeField] private GameObject patientBed;
+
+    private ManageMainUIButtons manageMainUIButtons;
     [SerializeField] private GameObject[] nextBts; //0 = nextpt; 1 = feedback
     private Animator cameraAnimator; //script assigned to Camera
 
@@ -19,7 +23,7 @@ public class ManageStrokeScene : MonoBehaviour
     void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        patientBed.GetComponent<MiscAnimationEvents>().strokeAlerted = false;
+        patientBed.GetComponent<AnimationEvents>().strokeAlerted = 1;
     }
     
     
@@ -49,8 +53,8 @@ public class ManageStrokeScene : MonoBehaviour
         }
         patientBed.GetComponent<Animator>().SetTrigger("StrokeTrigger");
         cameraAnimator.SetTrigger("MoveCamera");
-        yield return new WaitUntil(() => patientBed.GetComponent<MiscAnimationEvents>().strokeAlerted == true);
-        ManageMainUIButtons.ShowIndexedBt(nextBts);
+        yield return new WaitUntil(() => patientBed.GetComponent<AnimationEvents>().strokeAlerted == 0);
+        manageMainUIButtons.ShowIndexedBt(nextBts);
     }
 
 }

@@ -41,8 +41,9 @@ public class ManageFeedbackScene : MonoBehaviour
         }
         GameObject curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
         Animator curtainAnimator = curtainSetup.GetComponent<Animator>();
-        curtainAnimator.SetBool("PatientActive", false); //close curtain
-
+        
+        CurtainManager.CloseCurtains();
+        
         foreach (GameObject panel in patientFeedbackPanel)
         {
             panel.SetActive(false);
