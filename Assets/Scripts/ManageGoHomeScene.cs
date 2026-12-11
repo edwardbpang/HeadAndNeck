@@ -1,16 +1,18 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.UI;
 using TMPro;
 
 public class ManageGoHomeScene : MonoBehaviour
 {
-    [SerializeField] GameObject[] patientAsset;
+    [SerializeField] GameObject[] patientPrefabs;
     [SerializeField] private GameObject slidingDoors;
-    [SerializeField] private GameObject nextBt;
+    [SerializeField] private GameObject[] nextBts; //0 = nextpt; 1 = feedback
     private Animator cameraAnimator; //script assigned to Camera
     private Vector3 toDoor = new Vector3(0f,0f,8f);
-    private Vector3 outDoor = new Vector3(0f,0f,8f);
+    private Vector3 outDoor = new Vector3(0f,0f,4f);
+    private GameObject indexedPatient;
 
     void OnEnable()
     {
@@ -30,25 +32,21 @@ public class ManageGoHomeScene : MonoBehaviour
             return;
         }
 
-        if (ScoreTracker.patientIndex == 3)
-        {
-            nextBt.GetComponent<Image>().sprite = nextBtSprite[1];
-        }
-        else
-        {
-            nextBt.GetComponent<Image>().sprite = nextBtSprite[0];
-        }
-        nextBt.SetActive(false);
-
         cameraAnimator = GetComponent<Animator>(); //specific scene mgmt script on Camera
         cameraAnimator.enabled = false;
 
-        foreach (GameObject patient in patientAsset)//disable all patients
+        foreach (GameObject patient in patientPrefabs)//disable all patients
         {
             patient.SetActive(false);
         }
 
-        StartCoroutine(GoHomeSequence(patientAsset[ScoreTracker.patientIndex - 1]));
+        foreach (GameObject bt in nextBts)//disable nextBts
+        {
+            bt.SetActive(false);
+        }
+
+        indexedPatient = patientPrefabs[ScoreTracker.patientIndex - 1];
+        StartCoroutine(GoHomeSequence(indexedPatient));
     }
     
     private IEnumerator GoHomeSequence(GameObject patient)
@@ -66,33 +64,23 @@ public class ManageGoHomeScene : MonoBehaviour
         yield return new WaitForSeconds(2f);
         cameraAnimator.SetBool("TurnCamera", true);
 
-        yield return patient.StartCoroutine(PatientTranslate(toDoor));
+        yield return StartCoroutine(TranslatePatient(toDoor));
 
-        slidingDoorsAnimator = slidingDoors.GetComponent<Animator>();
+        Animator slidingDoorsAnimator = slidingDoors.GetComponent<Animator>();
         slidingDoorsAnimator.SetTrigger("OpenSesame");
         yield return new WaitUntil(() => slidingDoors.GetComponent<MiscAnimationEvents>().slidingDoorsOpen == true);
-        yield return patient.StartCoroutine(PatientTranslate(outDoor));
+        yield return StartCoroutine(TranslatePatient(outDoor));
+        slidingDoorsAnimator.SetTrigger("CloseWalnut");
+        yield return new WaitUntil(() => slidingDoors.GetComponent<MiscAnimationEvents>().slidingDoorsOpen == false);
+        ManageMainUIButtons.ShowIndexedBt(nextBts);
     }
 
-    
-    private IEnumerator PatientTranslate(Vector3 path)
+  
+
+    private IEnumerator TranslatePatient(Vector3 path)
     {
-        transform.Translate(path);
+        indexedPatient.transform.Translate(path);
         yield return null;
     }
-    
-       /* Debug.Log("Coroutine active");
-        yield return new WaitForSeconds(0.5f);
-        cameraAnimator.enabled = true;//zoom into room
-        yield return new WaitForSeconds(2f);
-        Animator goHomeAnimator = patient.GetComponent<Animator>();//patient leaving animation and ED doors
-        cameraAnimator.SetBool("TurnCamera", true);
-        goHomeAnimator.SetTrigger("GoHomeTrigger");
-        yield return new WaitForSeconds(4f); //wait for doors to open before patient leaves
-        Animator slidingDoorsAnimator = slidingDoors.GetComponent<Animator>();
-        slidingDoorsAnimator.SetTrigger("SlidingDoors");//open doors for patient to leave
-        yield return new WaitForSeconds(3f);
-        slidingDoorsAnimator.SetTrigger("SlidingDoors");//close doors after patient leaves
-        nextPatientBt.SetActive(true);*/
 
 }

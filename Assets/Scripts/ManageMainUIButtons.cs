@@ -8,8 +8,7 @@ using UnityEngine.UI;
 public class ManageMainUIButtons : MonoBehaviour
 {
     private bool gameStarted = false;
-    public static Sprite[] nextBtSprite = new Sprite[2]; //0 = patient 1&2; 1 = patient 3
-
+        
     public void StartGame()//when Start button pressed
     {
         gameStarted = false;
@@ -45,6 +44,12 @@ public class ManageMainUIButtons : MonoBehaviour
         Application.Quit();
     }
 
+    public void RestartGame()
+    {
+        SceneManager.LoadScene(1); //scene 1 starting scene
+        ScoreTracker.ResetScore();
+    }
+
     public void OnClickNext()//same method for both Next Patient and Go to Feedback Bt
     {
         if (ScoreTracker.patientIndex == 3)
@@ -58,11 +63,22 @@ public class ManageMainUIButtons : MonoBehaviour
             ScoreTracker.patientIndex ++;
         }
     }
-
-    public void RestartGame()
+    public static void ShowIndexedBt(GameObject[] btArray)
     {
-        SceneManager.LoadScene(1); //scene 1 starting scene
-        ScoreTracker.ResetScore();
-    }
+        if (ScoreTracker.patientIndex == 3)
+        {
+            btArray[0].SetActive(false); // disable nextpt bt
+            
+            btArray[1].SetActive(true); //show feedback bt
+            btArray[1].GetComponent<Animator>().Play("FadeBtAnim");
+        }
+        else
+        {
+            btArray[1].SetActive(false); // disable feedback bt
 
+            btArray[0].SetActive(true); // show nextpt bt
+            btArray[0].GetComponent<Animator>().Play("FadeBtAnim");
+        }
+
+    }
 }

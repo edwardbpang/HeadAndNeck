@@ -1,19 +1,10 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class MiscAnimationEvents : MonoBehaviour
 {
     public bool slidingDoorsOpen = false;
-    public bool patientAtDoor = false;
-
-    public void PatientAtDoor()
-    {
-        patientAtDoor = true;
-    }
-
-    public void PatientOutDoor()
-    {
-        patientAtDoor = false;
-    }
+    public bool strokeAlerted = false;
 
     public void SlidingDoorsOpened()
     {
@@ -24,4 +15,10 @@ public class MiscAnimationEvents : MonoBehaviour
     {
         slidingDoorsOpen = false;
     }
+
+    public void StrokeAlerted()
+    {
+        strokeAlerted = true;
+    }
+    
 }
