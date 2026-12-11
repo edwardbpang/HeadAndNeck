@@ -131,6 +131,8 @@ GameObject:
   - component: {fileID: 142289417}
   - component: {fileID: 142289416}
   - component: {fileID: 142289415}
+  - component: {fileID: 142289418}
+  - component: {fileID: 142289419}
   m_Layer: 5
   m_Name: NextPt
   m_TagString: Untagged
@@ -203,7 +205,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1750568636}
         m_TargetAssemblyTypeName: ManageMainUIButtons, Assembly-CSharp
-        m_MethodName: OnNextPatient
+        m_MethodName: OnClickNext
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -251,6 +253,40 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 142289413}
   m_CullTransparentMesh: 1
+--- !u!95 &142289418
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142289413}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 3045779f48e754f2ea3b1160741c9b79, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!225 &142289419
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 142289413}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &549292167
 GameObject:
   m_ObjectHideFlags: 0
@@ -881,7 +917,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5142071563339813101, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6718065409450491706, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -948,11 +984,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
---- !u!1 &927697299 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5142071563339813101, guid: ac6d213fb9950a44095a8ea41515c277, type: 3}
-  m_PrefabInstance: {fileID: 927697298}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &982020418
 GameObject:
   m_ObjectHideFlags: 0
@@ -1207,11 +1238,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 43e1f2828ed6ddf4b81568fe96e8c850, type: 3}
---- !u!1 &1258992105 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4409010090196791978, guid: 43e1f2828ed6ddf4b81568fe96e8c850, type: 3}
-  m_PrefabInstance: {fileID: 1258992104}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1277091953
 GameObject:
   m_ObjectHideFlags: 0
@@ -1512,16 +1538,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8033083e005e38646a158d63b54d38b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManageGoHomeScene
-  patientAsset:
-  - {fileID: 1998197382}
-  - {fileID: 1258992105}
-  - {fileID: 927697299}
-  patient: {fileID: 0}
-  nextPatientBt: {fileID: 142289413}
-  goToFeedbackBt: {fileID: 0}
+  patientPrefabs: []
   slidingDoors: {fileID: 2186629512072905332}
-  curtainSetup: {fileID: 0}
-  curtainAnimator: {fileID: 0}
+  nextBts: []
 --- !u!1 &1750568631
 GameObject:
   m_ObjectHideFlags: 0
@@ -1808,11 +1827,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
---- !u!1 &1998197382 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 7096744710937229889, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
-  m_PrefabInstance: {fileID: 1998197381}
-  m_PrefabAsset: {fileID: 0}
 --- !u!23 &463459185942544534
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -2127,6 +2141,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2629137213381134037}
   - component: {fileID: 7416484357918815734}
+  - component: {fileID: 7416484357918815735}
   m_Layer: 0
   m_Name: SlidingDoors
   m_TagString: Untagged
@@ -2559,7 +2574,7 @@ Transform:
   - {fileID: 5631301762570502863}
   - {fileID: 4893633924139673931}
   m_Father: {fileID: 2629137213381134037}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -7.016709e-15, y: 180, z: 180}
 --- !u!33 &6072397780572020112
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -2817,6 +2832,21 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7416484357918815735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2186629512072905332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f60f16d8e56c7ab4fa0caa5199a7e84b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MiscAnimationEvents
+  slidingDoorsOpen: 0
+  patientAtDoor: 0
+  strokeAlerted: 0
 --- !u!23 &7550714662056475782
 MeshRenderer:
   m_ObjectHideFlags: 0

@@ -3,8 +3,8 @@ using System.Collections;
 
 public class CurtainManager : MonoBehaviour
 {
-    public GameObject curtainSetup;
-    public Animator curtainAnimator;
+    public static GameObject curtainSetup;
+    public static Animator curtainAnimator;
     public static bool curtainsOpen = false;
 
     void Start()

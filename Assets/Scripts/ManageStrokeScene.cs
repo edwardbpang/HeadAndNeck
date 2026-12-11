@@ -6,11 +6,11 @@ using UnityEngine.UI;
 
 public class ManageStrokeScene : MonoBehaviour
 {
-    public Material[] ptAppearance = new Material[3];
-    //private Material ptMaterial;
-    [SerializeField] GameObject[] patientAsset;
+    public Material[] ptMaterials = new Material[3];
+    [SerializeField] GameObject[] patientAssets;
     [SerializeField] private GameObject patientBed;
-    [SerializeField] private GameObject nextBt;
+    [SerializeField] private GameObject[] nextBts; //0 = nextpt; 1 = feedback
+    private Animator cameraAnimator; //script assigned to Camera
 
     private Sprite[] nextBtSprite; //jay put this here to get the console to stop yelling at him
     [SerializeField] private GameObject nextPatientBt; //jay put this here to get the console to stop yelling at hi
@@ -23,6 +23,7 @@ public class ManageStrokeScene : MonoBehaviour
     void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
+        patientBed.GetComponent<MiscAnimationEvents>().strokeAlerted = false;
     }
     
     
@@ -33,45 +34,27 @@ public class ManageStrokeScene : MonoBehaviour
             return;
         }
 
-        if (ScoreTracker.patientIndex == 3)
-        {
-            nextBt.GetComponent<Image>().sprite = nextBtSprite[1];
-        }
-        else
-        {
-            nextBt.GetComponent<Image>().sprite = nextBtSprite[0];
-        }
-        nextBt.SetActive(false);
-        //yield return null; //jay had to hide this because error
+        cameraAnimator = GetComponent<Animator>(); //specific scene mgmt script on Camera
+        cameraAnimator.enabled = true;
 
-        StartCoroutine(PatientAppearance());
+        foreach (GameObject bt in nextBts)
+        {
+            bt.SetActive(false);
+        }
+
+        StartCoroutine(StrokeSequence());
     }
 
-    private IEnumerator PatientAppearance()
+    private IEnumerator StrokeSequence()
     {
-        patientAsset = GameObject.FindGameObjectsWithTag("Patient");
-        foreach (GameObject patient in patientAsset)
+        foreach (GameObject asset in patientAssets)
         {
-            patient.GetComponent<SkinnedMeshRenderer>().sharedMaterial = ptAppearance[ScoreTracker.patientIndex - 1];
-            Debug.Log("ptAppearance: " + ptAppearance[ScoreTracker.patientIndex - 1]);
+            asset.GetComponent<SkinnedMeshRenderer>().sharedMaterial = ptMaterials[ScoreTracker.patientIndex - 1];
         }
-
-        yield return StartCoroutine(BedDownHallway(2f));
-    }
-    private IEnumerator BedDownHallway(float delay)
-    {
-        Animator strokeAnimator = patientBed.GetComponent<Animator>();
-        Animator cameraAnimator = GetComponent<Animator>();
-        strokeAnimator.SetTrigger("StrokeTrigger");
-        yield return new WaitForSeconds(delay);
+        patientBed.GetComponent<Animator>().SetTrigger("StrokeTrigger");
         cameraAnimator.SetTrigger("MoveCamera");
-        nextPatientBt.SetActive(true);
+        yield return new WaitUntil(() => patientBed.GetComponent<MiscAnimationEvents>().strokeAlerted == true);
+        ManageMainUIButtons.ShowIndexedBt(nextBts);
     }
 
 }
-
-        /*for (int i = 0; i < patientAsset.Length; i ++)
-        {
-            patientAsset[i].GetComponent<SkinnedMeshRenderer>().sharedMaterial = ptAppearance[ManageActivePatient.patientIndex - 1];
-            Debug.Log("ptAppearance: " + ptAppearance[ManageActivePatient.patientIndex - 1]);
-        }*/
