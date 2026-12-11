@@ -13,13 +13,14 @@ public class ManageMainUIButtons : MonoBehaviour
     public void OnStartGame()//when Start button pressed
     {
         ScoreTracker.patientIndex = 1;
-        StartCoroutine(StartSequence());
+        SceneManager.LoadScene(2, LoadSceneMode.Additive);
+        StartCoroutine(UnloadStart());
     }
 
-    public IEnumerator StartSequence()
+    public IEnumerator UnloadStart()
     {
-        yield return new WaitUntil(() => ManagePatientRoomScene.patientRoomLoaded == true);
-        SceneManager.LoadScene(2);///
+        yield return new WaitUntil(() => AnimationEvents.gameStarted == 2);
+        SceneManager.UnloadSceneAsync(1);
     }
     
     public void StrokeAlert()

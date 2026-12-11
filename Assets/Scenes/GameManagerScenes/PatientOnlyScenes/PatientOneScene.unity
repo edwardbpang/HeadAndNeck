@@ -987,18 +987,6 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: StartZoom
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 5188636154108006742}
-        m_TargetAssemblyTypeName: PlayerThreeAnimationController, Assembly-CSharp
-        m_MethodName: PlayExamAnimations
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
           m_StringArgument: SitDown
           m_BoolArgument: 0
         m_CallState: 2
@@ -8214,7 +8202,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &1257845202258893281
 GameObject:
   m_ObjectHideFlags: 0
@@ -10000,7 +9988,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 619747815}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f747ba5c38955d04db7ebb255da82711, type: 3}
   m_Name: 
@@ -10009,7 +9997,10 @@ MonoBehaviour:
   gaitBt: {fileID: 0}
   fNBt: {fileID: 0}
   chknBt: {fileID: 0}
+  faceBt: {fileID: 0}
   uIDelay: 0
+  rightFNBt: {fileID: 0}
+  leftFNBt: {fileID: 0}
 --- !u!114 &5343616997882257609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10143,11 +10134,11 @@ GameObject:
   - component: {fileID: 5531753346401109232}
   m_Layer: 5
   m_Name: PhysicalExamPanel
-  m_TagString: PhysicalExamUI
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &5531753346401109232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10928,9 +10919,10 @@ GameObject:
   - component: {fileID: 7371478922681988079}
   - component: {fileID: 8248936107367577006}
   - component: {fileID: 1407896678987997226}
+  - component: {fileID: 8248936107367577007}
   m_Layer: 6
   m_Name: PatientOneUI
-  m_TagString: Untagged
+  m_TagString: PhysicalExamUI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11254,6 +11246,22 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
+--- !u!114 &8248936107367577007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7553555769244344542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dd1cc31e9dbdab4cb5d7507e7f8f0bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatientRoomLinkScenes
+  patientPanels:
+  - {fileID: 1001505230}
+  - {fileID: 5531753346401109231}
+  - {fileID: 1173515420637022210}
 --- !u!114 &8279611981852868306
 MonoBehaviour:
   m_ObjectHideFlags: 0

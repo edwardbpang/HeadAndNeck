@@ -6,7 +6,7 @@ public class ManageDialogueBox: MonoBehaviour
 //most all is connected in ManagePatientRoomScene, this is very small supplements.
 {
     [SerializeField] private GameObject patient;
-
+    public static int chartMinimized = 0;
     
     public void ConnectEnterRoom(string animation)
     {
@@ -17,6 +17,11 @@ public class ManageDialogueBox: MonoBehaviour
         //mainUIPanel.SetActive(true);
 
         patient.GetComponent<Animator>().SetTrigger(animation);
+    }
+
+    public void ChartMinimized()
+    {
+        chartMinimized = 1;
     }
     
 }

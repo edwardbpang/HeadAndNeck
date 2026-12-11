@@ -12,9 +12,14 @@ public class AnimationEvents : MonoBehaviour
     public int strokeAlerted = 0; //0 no stroke; 1 bed start wheeling; 2 show button
     public int patientAtDoor = 0;
 
-    public void EndTitleSequence()
+    public void StartTitleSequence()
     {
         gameStarted = 1;
+    }
+
+    public void EndTitleSequence()
+    {
+        gameStarted = 2;
     }
 
     public void OnCurtainOpen()
@@ -79,5 +84,6 @@ public class AnimationEvents : MonoBehaviour
         patientAtDoor = 0; 
         cameraOnPatient = 0;
         cameraOnMonitor = 0;
+
     }
 }

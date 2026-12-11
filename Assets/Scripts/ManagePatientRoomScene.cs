@@ -8,22 +8,26 @@ public class ManagePatientRoomScene : MonoBehaviour
 //on main camera of Scene 2 empty patient room
 {
     private PatientRoomLinkScenes patientRoomLinkScenes;
+    private AnimationEvents animationEvents;
 
     public static bool patientRoomLoaded = false;
     private Animator cameraAnimator;//this script is component of camera
-    
+    public GameObject mainUIPanel;
+    public GameObject panel;
+
     //***in different pt-specific scenes yet to be loaded, so need to load after game start or link via script//
-    public GameObject dialoguePanelTest;
-    private GameObject physicalExamPanel;
-    private GameObject imagingPanel;
-    private GameObject mainUIPanel;
-    private Animator patientAnimator;
-    private GameObject patient;
+    public GameObject dialoguePanel;
+    public GameObject physicalExamPanel;
+    public GameObject imagingPanel;
+    public Animator patientAnimator;
+    public GameObject patient;
+    public GameObject obj;
 
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
-        patientRoomLinkScenes = GetComponent<PatientRoomLinkScenes>();
+        animationEvents = GetComponent <AnimationEvents>();
+        ManageDialogueBox.chartMinimized = 0;
     }
 
     void OnDisable()
@@ -43,23 +47,40 @@ public class ManagePatientRoomScene : MonoBehaviour
         cameraAnimator = GetComponent<Animator>(); //specific scene mgmt script on Camera
         cameraAnimator.enabled = false; //no zoom in yet
         
-        CurtainManager.CloseCurtains(); //close curtain
+        //CurtainManager.CloseCurtains(); //close curtain
         patientRoomLoaded = true; //signal for title split sequence to start
         StartCoroutine(LoadNextPatient());
+        Debug.Log("yuh");
         StartCoroutine(ShowExamBts());
     }
 
+
+    /*public void LinkPatientScene()
+    {
+        dialoguePanel = panel.GetComponent<PatientRoomLinkScenes>().dialoguePanel;
+        physicalExamPanel = panel.GetComponent<PatientRoomLinkScenes>().physicalExamPanel;
+        imagingPanel = panel.GetComponent<PatientRoomLinkScenes>().imagingPanel;
+        patient = panel.GetComponent<PatientRoomLinkScenes>().patient;
+        patientAnimator = patient.GetComponent<Animator>();
+        patientAnimator.enabled = true;
+    }*/
+
     IEnumerator LoadNextPatient()
     {
-        yield return new WaitUntil(() => AnimationEvents.gameStarted == 1); //start bt pressed
+        yield return new WaitUntil(() => AnimationEvents.gameStarted == 2); //start bt pressed
         if (ScoreTracker.patientIndex!=0)
         {
             SceneManager.LoadScene(ScoreTracker.patientIndex + 6, LoadSceneMode.Additive);
         }
         yield return null; //wait a frame for scene to load, then populate UI panels
-        
-        LinkPatientScene();
-        yield return new WaitForSeconds(2f); //keep closed for transition
+        //panel = GameObject.FindGameObjectWithTag("PhysicalExamUI");
+        yield return null;
+        //panel.GetComponent<PatientRoomLinkScenes>().LinkPatientPanels(obj);
+        Debug.Log (obj.transform.name);
+        //LinkPatientScene();
+        yield return new WaitUntil(() => (dialoguePanel != null));
+        dialoguePanel.SetActive(true);
+        yield return new WaitUntil(() => ManageDialogueBox.chartMinimized == 1); //keep closed for transition
 
         CurtainManager.OpenCurtains();
         yield return new WaitUntil(() => CurtainManager.curtainsOpen == 1);//true; curtain fully open
@@ -99,15 +120,24 @@ public class ManagePatientRoomScene : MonoBehaviour
         imagingPanel.SetActive(true);
     }
 
+    //for jay
+    public void EnterRoom()
+    {
+        StartCoroutine(CameraIntoRoom());
+    }
+
+    public IEnumerator CameraIntoRoom()
+    {
+        CurtainManager.OpenCurtains();
+        yield return null;
+    }
+
+
+    //
+
     public void LinkPatientScene()
     {
-        dialoguePanel = patientRoomLinkScenes.dialoguePanel;
-        physicalExamPanel = patientRoomLinkScenes.physicalExamPanel;
-        imagingPanel = patientRoomLinkScenes.imagingPanel;
-        mainUIPanel = patientRoomLinkScenes.mainUIPanel;
-        patient = patientRoomLinkScenes.patient;
-        patientAnimator = patient.GetComponent<Animator>();
-        patientAnimator.enabled = true;
+        
     }
 
 }
