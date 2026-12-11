@@ -913,6 +913,7 @@ GameObject:
   - component: {fileID: 911527423}
   - component: {fileID: 911527422}
   - component: {fileID: 911527421}
+  - component: {fileID: 911527426}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1060,6 +1061,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &911527426
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 911527419}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34d19e5d0bdfcd545b1285c6015b6be8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ManageMainUIButtons
+  nextBt: {fileID: 0}
+  feedbackBt: {fileID: 0}
 --- !u!1 &915993112
 GameObject:
   m_ObjectHideFlags: 0
@@ -1437,9 +1452,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1166638257}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34d19e5d0bdfcd545b1285c6015b6be8, type: 3}
+  m_Script: {fileID: 11500000, guid: f60f16d8e56c7ab4fa0caa5199a7e84b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ManageMainUIButtons
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationEvents
+  slidingDoorsOpen: 0
+  strokeAlerted: 0
+  patientAtDoor: 0
+  gameStarted: 0
 --- !u!1 &1486514378
 GameObject:
   m_ObjectHideFlags: 0
@@ -1535,9 +1554,9 @@ MonoBehaviour:
           m_StringArgument: TitleSplitOnStartAnim
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 1166638263}
+      - m_Target: {fileID: 911527426}
         m_TargetAssemblyTypeName: ManageMainUIButtons, Assembly-CSharp
-        m_MethodName: StartGame
+        m_MethodName: OnStartGame
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1820,7 +1839,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1166638263}
+      - m_Target: {fileID: 911527426}
         m_TargetAssemblyTypeName: ManageMainUIButtons, Assembly-CSharp
         m_MethodName: OnExitGame
         m_Mode: 1

@@ -6,6 +6,8 @@ public class ManageDialogueBox: MonoBehaviour
 //most all is connected in ManagePatientRoomScene, this is very small supplements.
 {
     [SerializeField] private GameObject patient;
+
+    
     public void ConnectEnterRoom(string animation)
     {
         GameObject mainCamera = GameObject.FindGameObjectWithTag("MainCamera");

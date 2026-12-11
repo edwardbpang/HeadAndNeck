@@ -6,14 +6,12 @@ using TMPro;
 
 public class ManageGoHomeScene : MonoBehaviour
 {
-    [SerializeField] GameObject[] patientPrefabs;
-    [SerializeField] GameObject patientTransformObj;
+    [SerializeField] private GameObject[] patientPrefabs;
+    [SerializeField] private GameObject patientTransformObj;
     [SerializeField] private GameObject slidingDoors;
     private ManageMainUIButtons manageMainUIButtons;
 
     private Animator cameraAnimator; //script assigned to Camera
-    private Vector3 toDoor = new Vector3(0f,0f,-8f);
-    private Vector3 outDoor = new Vector3(0f,0f,-4f);
     public GameObject indexedPatient;
 
     void OnEnable()
@@ -52,7 +50,7 @@ public class ManageGoHomeScene : MonoBehaviour
     {
         CurtainManager.CloseCurtains();
   
-        yield return new WaitUntil(() => CurtainManager.curtainsOpen == 1);//curtain fully closed
+        yield return new WaitUntil(() => CurtainManager.curtainsOpen == 0);//curtain fully closed
 
         indexedPatient.SetActive(true);//
     
@@ -60,7 +58,7 @@ public class ManageGoHomeScene : MonoBehaviour
 
         CurtainManager.OpenCurtains();
    
-        yield return new WaitUntil(() => CurtainManager.curtainsOpen == 0);//curtain fully open
+        yield return new WaitUntil(() => CurtainManager.curtainsOpen == 1);//curtain fully open
 
         cameraAnimator.enabled = true;//zoom into room
        
@@ -68,18 +66,18 @@ public class ManageGoHomeScene : MonoBehaviour
         cameraAnimator.SetBool("TurnCamera", true);
    
         yield return StartCoroutine(TranslatePatient("GoHomeTranslation")); //patient to door
-        yield return new WaitUntil(() => patientTransformObj.GetComponent<AnimationEvents>().patientAtDoor == 0);
+        yield return new WaitUntil(() => patientTransformObj.GetComponent<AnimationEvents>().patientAtDoor == 1);
         
         Animator slidingDoorsAnimator = slidingDoors.GetComponent<Animator>();
         slidingDoorsAnimator.SetTrigger("OpenSesame");
-        yield return new WaitUntil(() => slidingDoors.GetComponent<AnimationEvents>().slidingDoorsOpen == 0);
+        yield return new WaitUntil(() => slidingDoors.GetComponent<AnimationEvents>().slidingDoorsOpen == 1);
         yield return new WaitForSeconds(1.5f);
 
         yield return StartCoroutine(TranslatePatient("GoHomeTranslation2")); //patient exit
-        yield return new WaitUntil(() => patientTransformObj.GetComponent<AnimationEvents>().patientAtDoor == 1);
+        yield return new WaitUntil(() => patientTransformObj.GetComponent<AnimationEvents>().patientAtDoor == 0);
 
         slidingDoorsAnimator.SetTrigger("CloseWalnut");
-        yield return new WaitUntil(() => slidingDoors.GetComponent<AnimationEvents>().slidingDoorsOpen == 1);
+        yield return new WaitUntil(() => slidingDoors.GetComponent<AnimationEvents>().slidingDoorsOpen == 0);
         manageMainUIButtons.ShowIndexedBt();
     }
 

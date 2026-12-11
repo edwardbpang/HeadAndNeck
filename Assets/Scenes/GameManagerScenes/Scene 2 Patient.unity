@@ -1274,6 +1274,7 @@ GameObject:
   - component: {fileID: 2905361190915836453}
   - component: {fileID: 2376045839795629205}
   - component: {fileID: 8136478330109598568}
+  - component: {fileID: 8136478330109598569}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1373,11 +1374,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManagePatientRoomScene
   dialoguePanel: {fileID: 0}
-  physicalExamPanel: {fileID: 0}
-  imagingPanel: {fileID: 0}
-  mainUIPanel: {fileID: 0}
-  patientAnimator: {fileID: 0}
-  patient: {fileID: 0}
+--- !u!114 &8136478330109598569
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7575381261357640938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f60f16d8e56c7ab4fa0caa5199a7e84b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AnimationEvents
+  slidingDoorsOpen: 0
+  strokeAlerted: 0
+  patientAtDoor: 0
 --- !u!114 &8547763787923386013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1535,6 +1546,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34d19e5d0bdfcd545b1285c6015b6be8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PLEASE
+  nextBt: {fileID: 0}
+  feedbackBt: {fileID: 0}
 --- !u!114 &9080879756117705704
 MonoBehaviour:
   m_ObjectHideFlags: 0
