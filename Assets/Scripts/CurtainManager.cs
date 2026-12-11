@@ -15,36 +15,33 @@ public class CurtainManager : MonoBehaviour
 
     public static void FindCurtains()
     {
-        var cm = new CurtainManager(); //unity holding a gun to my head to put these ugly ass bows on top of your methods, sorry queen </3
-        if (cm.curtainSetup == null || cm.curtainAnimator == null) //they also made me put the "cm" before each one as well
+        if (curtainSetup == null || curtainAnimator == null)
         {
-            cm.curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
-            cm.curtainAnimator = cm.curtainSetup.GetComponent<Animator>();
+            curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
+            curtainAnimator = curtainSetup.GetComponent<Animator>();
         }
     }
 
     public static void OpenCurtains()
     {
-        var cm = new CurtainManager(); //jay addition
         FindCurtains();
         curtainsOpen = false; //signifies not open yet
-        cm.curtainAnimator.Play("CurtainOpen");
+        curtainAnimator.Play("CurtainOpen");
     }
 
     public static void CloseCurtains()
     {
-        var cm = new CurtainManager();
         FindCurtains();
         curtainsOpen = true; //signifies not closed yet
-        cm.curtainAnimator.Play("CurtainClose");
+        curtainAnimator.Play("CurtainClose");
     }
 
-    public static void OnCurtainOpen()
+    public void OnCurtainOpen()
     {
         curtainsOpen = true;
     }
 
-    public static void OnCurtainClose()
+    public void OnCurtainClose()
     {
         curtainsOpen = false;
     }

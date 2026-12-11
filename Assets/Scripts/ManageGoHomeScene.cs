@@ -3,7 +3,6 @@ using UnityEngine.SceneManagement;
 using System.Collections;
 using UnityEngine.UI;
 using TMPro;
-using UnityEngine.UI;
 
 public class ManageGoHomeScene : MonoBehaviour
 {
@@ -14,9 +13,6 @@ public class ManageGoHomeScene : MonoBehaviour
     private Vector3 toDoor = new Vector3(0f,0f,8f);
     private Vector3 outDoor = new Vector3(0f,0f,4f);
     private GameObject indexedPatient;
-
-    private Sprite[] nextBtSprite; //jay put this here to get the console to stop yelling at him
-    [SerializeField] private GameObject nextPatientBt;
 
     void OnEnable()
     {

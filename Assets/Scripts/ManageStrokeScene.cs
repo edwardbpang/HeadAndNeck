@@ -2,7 +2,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using System.Collections;
-using UnityEngine.UI;
 
 public class ManageStrokeScene : MonoBehaviour
 {
@@ -11,9 +10,6 @@ public class ManageStrokeScene : MonoBehaviour
     [SerializeField] private GameObject patientBed;
     [SerializeField] private GameObject[] nextBts; //0 = nextpt; 1 = feedback
     private Animator cameraAnimator; //script assigned to Camera
-
-    private Sprite[] nextBtSprite; //jay put this here to get the console to stop yelling at him
-    [SerializeField] private GameObject nextPatientBt; //jay put this here to get the console to stop yelling at hi
 
     void OnEnable()
     {
