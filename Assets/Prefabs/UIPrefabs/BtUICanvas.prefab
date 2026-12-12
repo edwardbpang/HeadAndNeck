@@ -522,7 +522,6 @@ RectTransform:
   - {fileID: 401942544733844275}
   - {fileID: 1461486005240658514}
   - {fileID: 1142298668323891430}
-  - {fileID: 3730262189918392387}
   m_Father: {fileID: 8507992031237836793}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -921,9 +920,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ManageGameManager, Assembly-CSharp
-        m_MethodName: StrokeAlert
+      - m_Target: {fileID: 2452378692167096621}
+        m_TargetAssemblyTypeName: PLEASE, Assembly-CSharp
+        m_MethodName: Stroked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1054,8 +1053,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ManageGameManager, Assembly-CSharp
+      - m_Target: {fileID: 2452378692167096621}
+        m_TargetAssemblyTypeName: PLEASE, Assembly-CSharp
         m_MethodName: GoHome
         m_Mode: 1
         m_Arguments:
@@ -1392,7 +1391,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3730262189918392387
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1406,12 +1405,12 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6014474026453396670}
-  m_Father: {fileID: 3272448356512539307}
+  m_Father: {fileID: 5074963548032712065}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 8, y: -392}
-  m_SizeDelta: {x: 464.2114, y: 63.377}
+  m_AnchoredPosition: {x: 395, y: 287}
+  m_SizeDelta: {x: 73.1714, y: 63.377}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2841289963912313777
 CanvasRenderer:
@@ -1434,7 +1433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0, g: 0, b: 0, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1495,10 +1494,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ManageFrontCurtain, Assembly-CSharp
-        m_MethodName: OnClickButton
-        m_Mode: 4
+      - m_Target: {fileID: 8357137036262864258}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -1856,7 +1855,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Next Patient
+  m_text: X
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1865,8 +1864,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4294967295
+  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2358,7 +2357,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5074963548032712065
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2375,6 +2374,7 @@ RectTransform:
   - {fileID: 3114882224467580735}
   - {fileID: 2908568465238643962}
   - {fileID: 5430344391835135220}
+  - {fileID: 3730262189918392387}
   m_Father: {fileID: 3241012180412714864}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2432,9 +2432,10 @@ GameObject:
   - component: {fileID: 2756324919636718018}
   - component: {fileID: 6277514965384117829}
   - component: {fileID: 5402404718546306059}
+  - component: {fileID: 2452378692167096621}
   m_Layer: 5
   m_Name: BtUICanvas
-  m_TagString: Untagged
+  m_TagString: MainUI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2523,6 +2524,18 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
+--- !u!114 &2452378692167096621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8641271481690744246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34d19e5d0bdfcd545b1285c6015b6be8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PLEASE
 --- !u!1 &8884301720046918778
 GameObject:
   m_ObjectHideFlags: 0
