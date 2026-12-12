@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
 public class PatientRoomLinkScenes : MonoBehaviour
-//iteration 2: on patientUI panel of the loaded patient-specific scene
+//iteration 2: on empty active GameObject panel of the loaded patient-specific scene
 //this way can serialize each panel BEFORE gameplay
 //will need to load camera during gameplay this way finding 1 object across scenes rather than 5
 {
@@ -18,7 +18,6 @@ public class PatientRoomLinkScenes : MonoBehaviour
 
     void OnEnable()
     {
-        managePatientRoomScene = GetComponent<ManagePatientRoomScene>();
         roomCamera = GameObject.FindGameObjectWithTag("MainCamera");
         LinkPatientPanels();
     }
@@ -31,11 +30,11 @@ public class PatientRoomLinkScenes : MonoBehaviour
 
     public void LinkPatientPanels()
     {
-        mps = roomCamera.GetComponent<ManagePatientRoomScene>();
+        managePatientRoomScene = roomCamera.GetComponent<ManagePatientRoomScene>();
 
-        GameObject mps.dialoguePanel = RefPanels[0];
-        GameObject mps.physicalExamPanel = RefPanels[1];
-        GameObject mps.imagingPanel = RefPanels[2];
+        managePatientRoomScene.dialoguePanel = RefPanels(0);
+        managePatientRoomScene.physicalExamPanel = RefPanels(1);
+        managePatientRoomScene.imagingPanel = RefPanels(2);
     }
 
 }
