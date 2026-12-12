@@ -7,26 +7,20 @@ using UnityEngine.UI;
 
 public class ManageMainUIButtons : MonoBehaviour
 {
-    private bool gameStarted = false;
     [SerializeField] private GameObject nextBt;
     [SerializeField] private GameObject feedbackBt;
         
-    public void StartGame()//when Start button pressed
+    public void OnStartGame()//when Start button pressed
     {
-        gameStarted = false;
         ScoreTracker.patientIndex = 1;
-        StartCoroutine(StartSequence());
+        SceneManager.LoadScene(2, LoadSceneMode.Additive);
+        StartCoroutine(UnloadStart());
     }
 
-    public IEnumerator StartSequence()
+    public IEnumerator UnloadStart()
     {
-        yield return new WaitUntil(() => gameStarted == true);
-        SceneManager.LoadScene(2);
-    }
-
-    public void TitleSequence()
-    {
-        gameStarted = true;
+        yield return new WaitUntil(() => AnimationEvents.gameStarted == 2);
+        SceneManager.UnloadSceneAsync(1);
     }
     
     public void StrokeAlert()

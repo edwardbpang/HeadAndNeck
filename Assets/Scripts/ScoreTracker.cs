@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ScoreTracker : MonoBehaviour
 {
-    public static int patientIndex = 3;
+    public static int patientIndex = 0;
 
     public static bool[] userResponse = new bool[3];
 

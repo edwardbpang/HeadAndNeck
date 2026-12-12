@@ -5,7 +5,7 @@ public class CurtainManager : MonoBehaviour
 {
     public static GameObject curtainSetup;
     public static Animator curtainAnimator;
-    public static int curtainsOpen = 1; //0 = true, 1 = false
+    public static int curtainsOpen = 0; //0 = false, 1 = true
 
     void Start()
     {
@@ -25,25 +25,25 @@ public class CurtainManager : MonoBehaviour
     public static void OpenCurtains()
     {
         FindCurtains();
-        curtainsOpen = 1; //signifies not open yet
+        curtainsOpen = 0; //signifies not open yet
         curtainAnimator.Play("CurtainOpen", -1, 0f);
     }
 
     public static void CloseCurtains()
     {
         FindCurtains();
-        curtainsOpen = 0; //signifies not closed yet
+        curtainsOpen = 1; //signifies not closed yet
         curtainAnimator.Play("CurtainClose", -1, 0f);
     }
 
     public void OnCurtainOpen()
     {
-        curtainsOpen = 0;
+        curtainsOpen = 1;
     }
 
     public void OnCurtainClose()
     {
-        curtainsOpen = 1;
+        curtainsOpen = 0;
     }
 
 

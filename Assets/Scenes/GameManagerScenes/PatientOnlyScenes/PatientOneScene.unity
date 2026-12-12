@@ -987,7 +987,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: StartZoom
+          m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &143510752
@@ -5495,61 +5495,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1359406809}
   m_CullTransparentMesh: 1
---- !u!1 &1384596319
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1384596320}
-  - component: {fileID: 1384596321}
-  m_Layer: 0
-  m_Name: PatientTransform
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1384596320
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1384596319}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0.5, y: 0.5, z: 0.5, w: 0.5}
-  m_LocalPosition: {x: -131.09, y: 27.56, z: -559.555}
-  m_LocalScale: {x: 1.3788279, y: 4.3784924, z: 1.76378}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 5188636154108006743}
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!95 &1384596321
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1384596319}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: ac528d85fb6d3e14f889799c7430d003, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1430836928
 GameObject:
   m_ObjectHideFlags: 0
@@ -8257,7 +8202,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!1 &1257845202258893281
 GameObject:
   m_ObjectHideFlags: 0
@@ -9977,47 +9922,39 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1384596320}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.16900794
-      objectReference: {fileID: 0}
-    - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.41955343
-      objectReference: {fileID: 0}
-    - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.5366877
+    - target: {fileID: 2100072021232013817, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -131.09
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: 27.56
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -559.555
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -10055,7 +9992,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 619747815}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f747ba5c38955d04db7ebb255da82711, type: 3}
   m_Name: 
@@ -10068,14 +10005,6 @@ MonoBehaviour:
   uIDelay: 0
   rightFNBt: {fileID: 0}
   leftFNBt: {fileID: 0}
-  smileBt: {fileID: 0}
-  browBt: {fileID: 0}
-  cheekBt: {fileID: 0}
---- !u!4 &5188636154108006743 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 2316902938835836517, guid: 58e529c9a4e774adc9ca8eb11b50f3b3, type: 3}
-  m_PrefabInstance: {fileID: 5188636154108006738}
-  m_PrefabAsset: {fileID: 0}
 --- !u!114 &5343616997882257609
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10209,11 +10138,11 @@ GameObject:
   - component: {fileID: 5531753346401109232}
   m_Layer: 5
   m_Name: PhysicalExamPanel
-  m_TagString: PhysicalExamUI
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &5531753346401109232
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10286,7 +10215,7 @@ MonoBehaviour:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
-          m_FloatArgument: 8
+          m_FloatArgument: 12
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -10994,9 +10923,10 @@ GameObject:
   - component: {fileID: 7371478922681988079}
   - component: {fileID: 8248936107367577006}
   - component: {fileID: 1407896678987997226}
+  - component: {fileID: 8248936107367577007}
   m_Layer: 6
   m_Name: PatientOneUI
-  m_TagString: Untagged
+  m_TagString: PhysicalExamUI
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -11320,6 +11250,23 @@ MonoBehaviour:
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
   m_PresetInfoIsWorld: 0
+--- !u!114 &8248936107367577007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7553555769244344542}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dd1cc31e9dbdab4cb5d7507e7f8f0bc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PatientRoomLinkScenes
+  patientObjects:
+  - {fileID: 1001505230}
+  - {fileID: 5531753346401109231}
+  - {fileID: 1173515420637022210}
+  - {fileID: 619747815}
 --- !u!114 &8279611981852868306
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11719,5 +11666,5 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 7326693428624369921}
+  - {fileID: 5188636154108006738}
   - {fileID: 2116225161}
-  - {fileID: 1384596320}

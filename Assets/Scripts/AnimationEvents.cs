@@ -3,20 +3,49 @@ using UnityEngine.EventSystems;
 
 public class AnimationEvents : MonoBehaviour
 {
-    public int slidingDoorsOpen = 1; //0 = true, 1 = false
-    public int strokeAlerted = 1; //0 no stroke; 1 bed start wheeling; 2 show button
-    public int patientAtDoor = 1;
+    //game wide events
+    public static int gameStarted = 0; //0 home screen; 1 start pressed; 2 title sequence ended
+    //scene specific events
+    public int cameraOnPatient = 0;
+    public int cameraOnMonitor = 0;
+    public int slidingDoorsOpen = 0; //0 = false, 1 = true
+    public int strokeAlerted = 0; //0 no stroke; 1 bed start wheeling; 2 show button
+    public int patientAtDoor = 0;
 
-    public void SlidingDoorsOpened()
+    public void StartTitleSequence()
     {
-        slidingDoorsOpen = 0;
+        gameStarted = 1;
     }
 
-    public void SlidingDoorsClosed()
+    public void EndTitleSequence()
     {
-        slidingDoorsOpen = 1;
+        gameStarted = 2;
     }
 
+    public void OnCurtainOpen()
+    {
+        CurtainManager.curtainsOpen = 1;//true; signifies not closed fully yet
+    }
+
+    public void OnCurtainClose()
+    {
+        CurtainManager.curtainsOpen = 0; //false; signifies not open fully yet
+    }
+
+    //Scene 2
+    public void OnPatientCamera() //for physical exam UI
+    {
+        cameraOnPatient = 1;
+        cameraOnMonitor = 0;
+    }
+
+    public void OnMonitorCamera() //MainCameraImagingMonitor
+    {
+        cameraOnMonitor = 1;
+        cameraOnPatient = 0;
+    }
+
+    //Scene 3
     public void StrokeBedInMotion()
     {
         strokeAlerted = 1;
@@ -26,24 +55,35 @@ public class AnimationEvents : MonoBehaviour
         strokeAlerted = 2;
     }
 
-    public void OnCurtainOpen()
+    //Scene 4
+    public void SlidingDoorsOpened()
     {
-        CurtainManager.curtainsOpen = 0;//true; signifies not closed fully yet
+        slidingDoorsOpen = 1;
     }
 
-    public void OnCurtainClose()
+    public void SlidingDoorsClosed()
     {
-        CurtainManager.curtainsOpen = 1; //false; signifies not open fully yet
+        slidingDoorsOpen = 0;
     }
 
     public void OnAtDoor()
     {
-        patientAtDoor = 0;
+        patientAtDoor = 1;
     }
 
     public void OnOutDoor()
     {
-        patientAtDoor = 1;
+        patientAtDoor = 0;
     }
     
+    //
+    void OnDisable()
+    {
+        slidingDoorsOpen = 0;
+        strokeAlerted = 0;
+        patientAtDoor = 0; 
+        cameraOnPatient = 0;
+        cameraOnMonitor = 0;
+
+    }
 }

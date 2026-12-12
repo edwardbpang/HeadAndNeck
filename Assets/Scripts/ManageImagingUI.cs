@@ -58,7 +58,7 @@ public class ManageImagingUI : MonoBehaviour
             leaveBlank = GameObject.FindGameObjectWithTag("MainCamera");
         }
         ManagePatientRoomScene managePatientRoomScene = leaveBlank.GetComponent<ManagePatientRoomScene>();
-        managePatientRoomScene.BackToPhysicalExam();
+        managePatientRoomScene.ShowPatientExam();
     }
 
 }

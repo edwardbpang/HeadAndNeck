@@ -1432,9 +1432,6 @@ MonoBehaviour:
   - {fileID: 5142071564065986943}
   patientTransformObj: {fileID: 1967063485}
   slidingDoors: {fileID: 2186629512072905332}
-  nextBts:
-  - {fileID: 142289413}
-  - {fileID: 1477083039}
   indexedPatient: {fileID: 0}
 --- !u!114 &1349695760
 MonoBehaviour:
@@ -1448,6 +1445,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 34d19e5d0bdfcd545b1285c6015b6be8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ManageMainUIButtons
+  nextBt: {fileID: 142289413}
+  feedbackBt: {fileID: 1477083039}
 --- !u!1 &1477083039
 GameObject:
   m_ObjectHideFlags: 0
@@ -43943,7 +43942,10 @@ MonoBehaviour:
   gaitBt: {fileID: 0}
   fNBt: {fileID: 0}
   chknBt: {fileID: 0}
+  faceBt: {fileID: 0}
   uIDelay: 13
+  rightFNBt: {fileID: 0}
+  leftFNBt: {fileID: 0}
 --- !u!4 &7351876260482805437
 Transform:
   m_ObjectHideFlags: 0
