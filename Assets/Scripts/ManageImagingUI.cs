@@ -9,7 +9,9 @@ using System.Numerics;
 public class ManageImagingUI : MonoBehaviour
 {
     public GameObject leaveBlank; //Main Camera
-    [SerializeField] private Sprite[] patientImages;
+    [SerializeField] 
+    private Sprite[] patientImages;
+
     public GameObject imageFrame;
     public GameObject radNote;
     public GameObject imagingBtText;
@@ -18,28 +20,36 @@ public class ManageImagingUI : MonoBehaviour
 
     void OnEnable()
     {
-        imageFrame.SetActive(false);
-        radNote.SetActive(false);        
+        if(imageFrame != null)
+            imageFrame.SetActive(false);
+
+        if(radNote != null)
+          radNote.SetActive(false);        
     }
 
     void Update()
     {
-        imageFrame.GetComponent<Image>().sprite = patientImages[currentImageIndex];
+        if(imageFrame != null)
+            imageFrame.GetComponent<Image>().sprite = patientImages[currentImageIndex];
     }
 
     public void CTButton()
     {
         imagingBtText.SetActive(true);
-        radNote.SetActive(false);
-        imageFrame.SetActive(!imageFrame.activeSelf);
+        if(radNote != null)
+            radNote.SetActive(false);
+        if(imageFrame != null)
+            imageFrame.SetActive(!imageFrame.activeSelf);
         radNoteBtText.SetActive(false);
     }
 
     public void RadNoteButton()
     {
         imagingBtText.SetActive(true);
-        imageFrame.SetActive(false);
-        radNote.SetActive(!radNote.activeSelf);
+        if(imageFrame != null)
+            imageFrame.SetActive(false);
+        if(radNote != null)
+            radNote.SetActive(!radNote.activeSelf);
         radNoteBtText.SetActive(false);
     }
 
