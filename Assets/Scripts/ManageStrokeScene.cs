@@ -2,24 +2,27 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections.Generic;
 using System.Collections;
+using UnityEngine.UI;
+using TMPro;
 
 public class ManageStrokeScene : MonoBehaviour
 {
     public Material[] ptMaterials = new Material[3];
     [SerializeField] GameObject[] patientAssets;
     [SerializeField] private GameObject patientBed;
-    [SerializeField] private GameObject[] nextBts; //0 = nextpt; 1 = feedback
+    private ManageMainUIButtons manageMainUIButtons;
     private Animator cameraAnimator; //script assigned to Camera
 
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+        manageMainUIButtons = GetComponent<ManageMainUIButtons>();
     }
 
     void OnDisable()
     {
         SceneManager.sceneLoaded -= OnSceneLoaded;
-        patientBed.GetComponent<MiscAnimationEvents>().strokeAlerted = false;
+        patientBed.GetComponent<AnimationEvents>().strokeAlerted = 0;
     }
     
     
@@ -33,11 +36,7 @@ public class ManageStrokeScene : MonoBehaviour
         cameraAnimator = GetComponent<Animator>(); //specific scene mgmt script on Camera
         cameraAnimator.enabled = true;
 
-        foreach (GameObject bt in nextBts)
-        {
-            bt.SetActive(false);
-        }
-
+        manageMainUIButtons.HideNextBts();
         StartCoroutine(StrokeSequence());
     }
 
@@ -48,9 +47,10 @@ public class ManageStrokeScene : MonoBehaviour
             asset.GetComponent<SkinnedMeshRenderer>().sharedMaterial = ptMaterials[ScoreTracker.patientIndex - 1];
         }
         patientBed.GetComponent<Animator>().SetTrigger("StrokeTrigger");
+        yield return new WaitUntil(() => patientBed.GetComponent<AnimationEvents>().strokeAlerted == 1);
         cameraAnimator.SetTrigger("MoveCamera");
-        yield return new WaitUntil(() => patientBed.GetComponent<MiscAnimationEvents>().strokeAlerted == true);
-        ManageMainUIButtons.ShowIndexedBt(nextBts);
+        yield return new WaitUntil(() => patientBed.GetComponent<AnimationEvents>().strokeAlerted == 2);
+        manageMainUIButtons.ShowIndexedBt();
     }
 
 }

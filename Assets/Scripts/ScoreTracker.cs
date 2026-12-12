@@ -9,6 +9,7 @@ public class ScoreTracker : MonoBehaviour
     void Start()
     {
         ResetScore();
+        patientIndex = (int)Mathf.Clamp(patientIndex, 0, 3);
     }
 
     public static void StrokeCalled()

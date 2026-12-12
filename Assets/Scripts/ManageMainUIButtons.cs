@@ -7,24 +7,20 @@ using UnityEngine.UI;
 
 public class ManageMainUIButtons : MonoBehaviour
 {
-    private bool gameStarted = false;
+    [SerializeField] private GameObject nextBt;
+    [SerializeField] private GameObject feedbackBt;
         
-    public void StartGame()//when Start button pressed
+    public void OnStartGame()//when Start button pressed
     {
-        gameStarted = false;
         ScoreTracker.patientIndex = 1;
-        StartCoroutine(StartSequence());
+        SceneManager.LoadScene(2, LoadSceneMode.Additive);
+        StartCoroutine(UnloadStart());
     }
 
-    public IEnumerator StartSequence()
+    public IEnumerator UnloadStart()
     {
-        yield return new WaitUntil(() => gameStarted == true);
-        SceneManager.LoadScene(2);
-    }
-
-    public void TitleSequence()
-    {
-        gameStarted = true;
+        yield return new WaitUntil(() => AnimationEvents.gameStarted == 2);
+        SceneManager.UnloadSceneAsync(1);
     }
     
     public void StrokeAlert()
@@ -63,22 +59,26 @@ public class ManageMainUIButtons : MonoBehaviour
             ScoreTracker.patientIndex ++;
         }
     }
-    public static void ShowIndexedBt(GameObject[] btArray)
+    public void ShowIndexedBt()
     {
         if (ScoreTracker.patientIndex == 3)
         {
-            btArray[0].SetActive(false); // disable nextpt bt
-            
-            btArray[1].SetActive(true); //show feedback bt
-            btArray[1].GetComponent<Animator>().Play("FadeBtAnim");
+            nextBt.SetActive(false); // disable nextpt bt
+            feedbackBt.SetActive(true); //show feedback bt
+            feedbackBt.GetComponent<Animator>().Play("FadeBtAnim", -1, 0f);
         }
-        else
+        else if (ScoreTracker.patientIndex < 3)
         {
-            btArray[1].SetActive(false); // disable feedback bt
-
-            btArray[0].SetActive(true); // show nextpt bt
-            btArray[0].GetComponent<Animator>().Play("FadeBtAnim");
+            feedbackBt.SetActive(false); // disable feedback bt
+            nextBt.SetActive(true); // show nextpt bt
+            nextBt.GetComponent<Animator>().Play("FadeBtAnim", -1, 0f);
         }
 
+    }
+
+    public void HideNextBts()
+    {
+        nextBt.SetActive(false);
+        feedbackBt.SetActive(false);
     }
 }

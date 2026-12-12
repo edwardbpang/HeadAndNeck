@@ -18,6 +18,9 @@ public class ManagePatientOneExamUI : MonoBehaviour
     private GameObject mainCamera;
     private Animator cameraAnimator;
 
+    //translating pt for gait 
+
+
     void OnEnable()
     {
         mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
@@ -29,8 +32,8 @@ public class ManagePatientOneExamUI : MonoBehaviour
     {
         examPanel[0].SetActive(false);
         StartCoroutine(GaitActive());
-        //StartCoroutine(BackToMainExam(delay)); enabling this prevents gait animation from proceeding
-        Invoke("BackToMainExamInvocation", 12.0f);
+        StartCoroutine(BackToMainExam(delay)); //jay struggling here
+        //Invoke("BackToMainExamInvocation", 12.0f);
     }
 
 
@@ -41,6 +44,28 @@ public class ManagePatientOneExamUI : MonoBehaviour
         patientAnimator.SetBool("WalkActive", true);
         
         //yield return new WaitForSeconds(6f);
+
+        /*UnityEngine.Vector3 initialPosition = emptyParent.transform.position;
+        UnityEngine.Vector3 targetPosition = new UnityEngine.Vector3 (2f, 0f, 0f);
+        UnityEngine.Vector3 displacement = initialPosition + targetPosition;
+
+        //emptyParent.transform.position = UnityEngine.Vector3.Lerp(emptyParent.transform.position, displacement, Time.deltaTime * 0.1);
+
+        yield return new WaitForSeconds(5f);
+
+        float timeElapsed = 0;
+        float lerpDuration = 2;
+
+        while (timeElapsed < lerpDuration)
+        {
+            emptyParent.transform.position = UnityEngine.Vector3.Lerp(emptyParent.transform.position, displacement, timeElapsed / lerpDuration);
+            timeElapsed += Time.deltaTime;
+
+            Debug.Log("move me move me move me");
+            
+            yield return null;
+        }*/
+
     }
 
     public void PhysicalExam(float delay)
@@ -147,19 +172,21 @@ public class ManagePatientOneExamUI : MonoBehaviour
 
     IEnumerator BackToMainExam(float delay)
     {
+        yield return new WaitForSeconds(delay);
         patientAnimator.SetBool("GaitExam", false);
         patientAnimator.SetBool("WalkActive", false);
         patientAnimator.SetBool("SittingExam", false);
         patientAnimator.SetBool("FaceExam", false);
         cameraAnimator.SetBool("FacialExam", false);
-        yield return new WaitForSeconds(delay);
+        //yield return new WaitForSeconds(delay);
        
+        yield return new WaitForSeconds(2f);
         examPanel[0].SetActive(true);///
         examPanel[1].SetActive(false);
         examPanel[2].SetActive(false);
     }
 
-    public void BackToMainExamInvocation()
+    /*public void BackToMainExamInvocation()
     {
         patientAnimator.SetBool("GaitExam", false);
         patientAnimator.SetBool("WalkActive", false);
@@ -170,7 +197,7 @@ public class ManagePatientOneExamUI : MonoBehaviour
         examPanel[0].SetActive(true);///
         examPanel[1].SetActive(false);
         examPanel[2].SetActive(false);
-    }
+    }*/
 
 
 }

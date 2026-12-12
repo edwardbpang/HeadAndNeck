@@ -5,7 +5,7 @@ public class CurtainManager : MonoBehaviour
 {
     public static GameObject curtainSetup;
     public static Animator curtainAnimator;
-    public static bool curtainsOpen = false;
+    public static int curtainsOpen = 0; //0 = false, 1 = true
 
     void Start()
     {
@@ -15,7 +15,7 @@ public class CurtainManager : MonoBehaviour
 
     public static void FindCurtains()
     {
-        if (curtainSetup == null || curtainAnimator == null)
+        if (curtainSetup == null)
         {
             curtainSetup = GameObject.FindGameObjectWithTag("EmergencyDepartment");
             curtainAnimator = curtainSetup.GetComponent<Animator>();
@@ -25,25 +25,25 @@ public class CurtainManager : MonoBehaviour
     public static void OpenCurtains()
     {
         FindCurtains();
-        curtainsOpen = false; //signifies not open yet
-        curtainAnimator.Play("CurtainOpen");
+        curtainsOpen = 0; //signifies not open yet
+        curtainAnimator.Play("CurtainOpen", -1, 0f);
     }
 
     public static void CloseCurtains()
     {
         FindCurtains();
-        curtainsOpen = true; //signifies not closed yet
-        curtainAnimator.Play("CurtainClose");
+        curtainsOpen = 1; //signifies not closed yet
+        curtainAnimator.Play("CurtainClose", -1, 0f);
     }
 
     public void OnCurtainOpen()
     {
-        curtainsOpen = true;
+        curtainsOpen = 1;
     }
 
     public void OnCurtainClose()
     {
-        curtainsOpen = false;
+        curtainsOpen = 0;
     }
 
 

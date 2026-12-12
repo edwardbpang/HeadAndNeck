@@ -6,17 +6,18 @@ using TMPro;
 
 public class ManageGoHomeScene : MonoBehaviour
 {
-    [SerializeField] GameObject[] patientPrefabs;
+    [SerializeField] private GameObject[] patientPrefabs;
+    [SerializeField] private GameObject patientTransformObj;
     [SerializeField] private GameObject slidingDoors;
-    [SerializeField] private GameObject[] nextBts; //0 = nextpt; 1 = feedback
+    private ManageMainUIButtons manageMainUIButtons;
+
     private Animator cameraAnimator; //script assigned to Camera
-    private Vector3 toDoor = new Vector3(0f,0f,8f);
-    private Vector3 outDoor = new Vector3(0f,0f,4f);
-    private GameObject indexedPatient;
+    public GameObject indexedPatient;
 
     void OnEnable()
     {
         SceneManager.sceneLoaded += OnSceneLoaded;
+        manageMainUIButtons = GetComponent<ManageMainUIButtons>();
     }
 
     void OnDisable()
@@ -34,52 +35,57 @@ public class ManageGoHomeScene : MonoBehaviour
 
         cameraAnimator = GetComponent<Animator>(); //specific scene mgmt script on Camera
         cameraAnimator.enabled = false;
+        indexedPatient = patientPrefabs[ScoreTracker.patientIndex - 1];
 
         foreach (GameObject patient in patientPrefabs)//disable all patients
         {
             patient.SetActive(false);
         }
 
-        foreach (GameObject bt in nextBts)//disable nextBts
-        {
-            bt.SetActive(false);
-        }
-
-        indexedPatient = patientPrefabs[ScoreTracker.patientIndex - 1];
-        StartCoroutine(GoHomeSequence(indexedPatient));
+        manageMainUIButtons.HideNextBts();
+        StartCoroutine(GoHomeSequence());
     }
     
-    private IEnumerator GoHomeSequence(GameObject patient)
+    private IEnumerator GoHomeSequence()
     {
         CurtainManager.CloseCurtains();
-        yield return new WaitUntil(() => CurtainManager.curtainsOpen == false);//curtain fully closed
+  
+        yield return new WaitUntil(() => CurtainManager.curtainsOpen == 0);//curtain fully closed
 
-        patient.SetActive(true);
-        yield return null; //wait a frame
+        indexedPatient.SetActive(true);//
+    
+        yield return new WaitForSeconds(1.5f);
 
         CurtainManager.OpenCurtains();
-        yield return new WaitUntil(() => CurtainManager.curtainsOpen == true);//curtain fully open
+   
+        yield return new WaitUntil(() => CurtainManager.curtainsOpen == 1);//curtain fully open
 
         cameraAnimator.enabled = true;//zoom into room
+       
         yield return new WaitForSeconds(2f);
         cameraAnimator.SetBool("TurnCamera", true);
-
-        yield return StartCoroutine(TranslatePatient(toDoor));
-
+   
+        yield return StartCoroutine(TranslatePatient("GoHomeTranslation")); //patient to door
+        yield return new WaitUntil(() => patientTransformObj.GetComponent<AnimationEvents>().patientAtDoor == 1);
+        
         Animator slidingDoorsAnimator = slidingDoors.GetComponent<Animator>();
         slidingDoorsAnimator.SetTrigger("OpenSesame");
-        yield return new WaitUntil(() => slidingDoors.GetComponent<MiscAnimationEvents>().slidingDoorsOpen == true);
-        yield return StartCoroutine(TranslatePatient(outDoor));
+        yield return new WaitUntil(() => slidingDoors.GetComponent<AnimationEvents>().slidingDoorsOpen == 1);
+        yield return new WaitForSeconds(1.5f);
+
+        yield return StartCoroutine(TranslatePatient("GoHomeTranslation2")); //patient exit
+        yield return new WaitUntil(() => patientTransformObj.GetComponent<AnimationEvents>().patientAtDoor == 0);
+
         slidingDoorsAnimator.SetTrigger("CloseWalnut");
-        yield return new WaitUntil(() => slidingDoors.GetComponent<MiscAnimationEvents>().slidingDoorsOpen == false);
-        ManageMainUIButtons.ShowIndexedBt(nextBts);
+        yield return new WaitUntil(() => slidingDoors.GetComponent<AnimationEvents>().slidingDoorsOpen == 0);
+        manageMainUIButtons.ShowIndexedBt();
     }
 
   
-
-    private IEnumerator TranslatePatient(Vector3 path)
+    private IEnumerator TranslatePatient(string animName)
     {
-        indexedPatient.transform.Translate(path);
+        patientTransformObj.GetComponent<Animator>().Play(animName, -1, 0f);
+        indexedPatient.GetComponent<Animator>().Play("GoHomeWalkInPlaceAnim", -1, 0f);
         yield return null;
     }
 
