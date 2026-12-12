@@ -15,13 +15,25 @@ public class ManageDialogueBox: MonoBehaviour
 
         //GameObject mainUIPanel = GameObject.FindGameObjectWithTag("MainUI");
         //mainUIPanel.SetActive(true);
-
-        patient.GetComponent<Animator>().SetTrigger(animation);
+        if (animation != "")
+        {
+            patient.GetComponent<Animator>().SetTrigger(animation);
+        }
     }
 
     public void ChartMinimized()
     {
         chartMinimized = 1;
+    }
+
+    void OnEnable()
+    {
+        chartMinimized = 0;
+    }
+
+    void OnDisable()
+    {
+        chartMinimized = 0;
     }
     
 }

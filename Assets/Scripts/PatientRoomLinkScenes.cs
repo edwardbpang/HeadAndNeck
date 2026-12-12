@@ -10,13 +10,13 @@ public class PatientRoomLinkScenes : MonoBehaviour
 {
     //from scene 2
     private ManagePatientRoomScene managePatientRoomScene;
-    private GameObject roomCamera;
+    public GameObject roomCamera;
     //from patient-specific scene
-    public GameObject[] patientPanels;
-    //0 dialogue; 1 physexam; 2 imaging
+    public GameObject[] patientObjects;
+    //0 dialogue; 1 physexam; 2 imaging; 3 patient
 
 
-    void OnEnable()
+    void Start()
     {
         roomCamera = GameObject.FindGameObjectWithTag("MainCamera");
         LinkPatientPanels();
@@ -25,7 +25,7 @@ public class PatientRoomLinkScenes : MonoBehaviour
     public GameObject RefPanels(int i)
     {
         //find panels from new loaded patient scene
-        return patientPanels[i];
+        return patientObjects[i];
     }
 
     public void LinkPatientPanels()
@@ -35,6 +35,8 @@ public class PatientRoomLinkScenes : MonoBehaviour
         managePatientRoomScene.dialoguePanel = RefPanels(0);
         managePatientRoomScene.physicalExamPanel = RefPanels(1);
         managePatientRoomScene.imagingPanel = RefPanels(2);
+        managePatientRoomScene.patient = RefPanels(3);
+        managePatientRoomScene.patientAnimator = RefPanels(3).GetComponent<Animator>();
     }
 
 }
